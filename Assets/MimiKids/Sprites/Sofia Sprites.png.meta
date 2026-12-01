@@ -1,0 +1,1055 @@
+fileFormatVersion: 2
+guid: 758a6897167afea428998e511a78d154
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1494288707776418182
+    second: Sofia Sprites_0
+  - first:
+      213: -1119720295033286170
+    second: Sofia Sprites_1
+  - first:
+      213: -1590060208958696867
+    second: Sofia Sprites_2
+  - first:
+      213: 7583313737133109791
+    second: Sofia Sprites_3
+  - first:
+      213: 882391484528932016
+    second: Sofia Sprites_4
+  - first:
+      213: 3845743939375977875
+    second: Sofia Sprites_5
+  - first:
+      213: -4385677023188075304
+    second: Sofia Sprites_6
+  - first:
+      213: 7984998100508434823
+    second: Sofia Sprites_7
+  - first:
+      213: 1270606717325725432
+    second: Sofia Sprites_8
+  - first:
+      213: -4133700425747683822
+    second: Sofia Sprites_9
+  - first:
+      213: -2066386250921458737
+    second: Sofia Sprites_10
+  - first:
+      213: -3957153959374907698
+    second: Sofia Sprites_11
+  - first:
+      213: 6518762794214862252
+    second: Sofia Sprites_12
+  - first:
+      213: 4083748116393666586
+    second: Sofia Sprites_13
+  - first:
+      213: 8801167672599113717
+    second: Sofia Sprites_14
+  - first:
+      213: 5532090162842633430
+    second: Sofia Sprites_15
+  - first:
+      213: 2470540540458224011
+    second: Sofia Sprites_16
+  - first:
+      213: 421444582149689686
+    second: Sofia Sprites_17
+  - first:
+      213: 1194376137542220208
+    second: Sofia Sprites_18
+  - first:
+      213: 6957092547602982596
+    second: Sofia Sprites_19
+  - first:
+      213: 2952739015018755945
+    second: Sofia Sprites_20
+  - first:
+      213: -5748202104711769244
+    second: Sofia Sprites_21
+  - first:
+      213: -6156326752191017430
+    second: Sofia Sprites_22
+  - first:
+      213: 8035480954163402291
+    second: Sofia Sprites_23
+  - first:
+      213: 5677693450293542196
+    second: Sofia Sprites_24
+  - first:
+      213: 766434526655460308
+    second: Sofia Sprites_25
+  - first:
+      213: 5140518494458479748
+    second: Sofia Sprites_26
+  - first:
+      213: 3841219158202537505
+    second: Sofia Sprites_27
+  - first:
+      213: 8597546244401466657
+    second: Sofia Sprites_28
+  - first:
+      213: -3375253914591869542
+    second: Sofia Sprites_29
+  - first:
+      213: 7030773672186724403
+    second: Sofia Sprites_30
+  - first:
+      213: -7947880020342282155
+    second: Sofia Sprites_31
+  - first:
+      213: -2071156999057966812
+    second: Sofia Sprites_32
+  - first:
+      213: 5209096203786604149
+    second: Sofia Sprites_33
+  - first:
+      213: -6504182843978340039
+    second: Sofia Sprites_34
+  - first:
+      213: 8216404597724709390
+    second: Sofia Sprites_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Sofia Sprites_0
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 2735
+        width: 235
+        height: 692
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68114e2a9a7ccb410800000000000000
+      internalID: 1494288707776418182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_1
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 2735
+        width: 271
+        height: 664
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e1debef254f570f0800000000000000
+      internalID: -1119720295033286170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_2
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 2735
+        width: 276
+        height: 647
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5298891aa8fee9e0800000000000000
+      internalID: -1590060208958696867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_3
+      rect:
+        serializedVersion: 2
+        x: 1567
+        y: 2715
+        width: 387
+        height: 668
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f12b8227aa75d3960800000000000000
+      internalID: 7583313737133109791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_4
+      rect:
+        serializedVersion: 2
+        x: 2023
+        y: 2719
+        width: 564
+        height: 708
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b43d2c4162ee3c00800000000000000
+      internalID: 882391484528932016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_5
+      rect:
+        serializedVersion: 2
+        x: 2660
+        y: 2715
+        width: 389
+        height: 668
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 395dd9bbcb3de5530800000000000000
+      internalID: 3845743939375977875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_6
+      rect:
+        serializedVersion: 2
+        x: 3108
+        y: 2719
+        width: 562
+        height: 706
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dc3845dbf1f223c0800000000000000
+      internalID: -4385677023188075304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_7
+      rect:
+        serializedVersion: 2
+        x: 3667
+        y: 2715
+        width: 535
+        height: 639
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78169f0577960de60800000000000000
+      internalID: 7984998100508434823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_8
+      rect:
+        serializedVersion: 2
+        x: 4235
+        y: 2704
+        width: 621
+        height: 250
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fecc63d31a12a110800000000000000
+      internalID: 1270606717325725432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_9
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 1912
+        width: 301
+        height: 666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 216ad633d5522a6c0800000000000000
+      internalID: -4133700425747683822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_10
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 1912
+        width: 317
+        height: 561
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc3431927a8b253e0800000000000000
+      internalID: -2066386250921458737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_11
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 1987
+        width: 365
+        height: 655
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec69de9907d5519c0800000000000000
+      internalID: -3957153959374907698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_12
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 1994
+        width: 315
+        height: 624
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cada534393c477a50800000000000000
+      internalID: 6518762794214862252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_13
+      rect:
+        serializedVersion: 2
+        x: 1774
+        y: 1912
+        width: 383
+        height: 602
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a18a0d576436ca830800000000000000
+      internalID: 4083748116393666586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_14
+      rect:
+        serializedVersion: 2
+        x: 2480
+        y: 1917
+        width: 397
+        height: 681
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ffebed1e57042a70800000000000000
+      internalID: 8801167672599113717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_15
+      rect:
+        serializedVersion: 2
+        x: 2950
+        y: 1927
+        width: 562
+        height: 699
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d40bad51bee5cc40800000000000000
+      internalID: 5532090162842633430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_16
+      rect:
+        serializedVersion: 2
+        x: 3598
+        y: 1917
+        width: 396
+        height: 681
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b89c635388f194220800000000000000
+      internalID: 2470540540458224011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_17
+      rect:
+        serializedVersion: 2
+        x: 4026
+        y: 1939
+        width: 561
+        height: 698
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6519b835d9549d500800000000000000
+      internalID: 421444582149689686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_18
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 1099
+        width: 388
+        height: 697
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b9386ed4c6439010800000000000000
+      internalID: 1194376137542220208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_19
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 1100
+        width: 360
+        height: 698
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c6a461dfce8c8060800000000000000
+      internalID: 6957092547602982596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_20
+      rect:
+        serializedVersion: 2
+        x: 1053
+        y: 1099
+        width: 291
+        height: 697
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96731a86d7c3af820800000000000000
+      internalID: 2952739015018755945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_21
+      rect:
+        serializedVersion: 2
+        x: 1457
+        y: 1099
+        width: 346
+        height: 716
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 463908b14a84a30b0800000000000000
+      internalID: -5748202104711769244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_22
+      rect:
+        serializedVersion: 2
+        x: 1872
+        y: 1106
+        width: 411
+        height: 709
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2e8b6ebf65509aa0800000000000000
+      internalID: -6156326752191017430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_23
+      rect:
+        serializedVersion: 2
+        x: 2325
+        y: 1099
+        width: 357
+        height: 716
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3369350aa53c38f60800000000000000
+      internalID: 8035480954163402291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_24
+      rect:
+        serializedVersion: 2
+        x: 2723
+        y: 1100
+        width: 305
+        height: 715
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43dfe408c183bce40800000000000000
+      internalID: 5677693450293542196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_25
+      rect:
+        serializedVersion: 2
+        x: 3070
+        y: 1100
+        width: 323
+        height: 719
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d3b4e8242ce2aa00800000000000000
+      internalID: 766434526655460308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_26
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 203
+        width: 287
+        height: 710
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4840687c55ac65740800000000000000
+      internalID: 5140518494458479748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_27
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 203
+        width: 304
+        height: 713
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12656150970ce4530800000000000000
+      internalID: 3841219158202537505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_28
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 210
+        width: 421
+        height: 663
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12d0b8de1ce905770800000000000000
+      internalID: 8597546244401466657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_29
+      rect:
+        serializedVersion: 2
+        x: 1394
+        y: 205
+        width: 478
+        height: 665
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9541029270b821d0800000000000000
+      internalID: -3375253914591869542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_30
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 210
+        width: 373
+        height: 668
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 330cbda7763529160800000000000000
+      internalID: 7030773672186724403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_31
+      rect:
+        serializedVersion: 2
+        x: 2464
+        y: 210
+        width: 316
+        height: 708
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 558e21e2b3573b190800000000000000
+      internalID: -7947880020342282155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_32
+      rect:
+        serializedVersion: 2
+        x: 2855
+        y: 213
+        width: 336
+        height: 720
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 429f51dcea5c143e0800000000000000
+      internalID: -2071156999057966812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_33
+      rect:
+        serializedVersion: 2
+        x: 3232
+        y: 218
+        width: 450
+        height: 714
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57e498bf56d6a4840800000000000000
+      internalID: 5209096203786604149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_34
+      rect:
+        serializedVersion: 2
+        x: 3770
+        y: 207
+        width: 446
+        height: 719
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9392b7ef9208cb5a0800000000000000
+      internalID: -6504182843978340039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sofia Sprites_35
+      rect:
+        serializedVersion: 2
+        x: 4286
+        y: 210
+        width: 420
+        height: 723
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0284420378860270800000000000000
+      internalID: 8216404597724709390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Sofia Sprites_0: 1494288707776418182
+      Sofia Sprites_1: -1119720295033286170
+      Sofia Sprites_10: -2066386250921458737
+      Sofia Sprites_11: -3957153959374907698
+      Sofia Sprites_12: 6518762794214862252
+      Sofia Sprites_13: 4083748116393666586
+      Sofia Sprites_14: 8801167672599113717
+      Sofia Sprites_15: 5532090162842633430
+      Sofia Sprites_16: 2470540540458224011
+      Sofia Sprites_17: 421444582149689686
+      Sofia Sprites_18: 1194376137542220208
+      Sofia Sprites_19: 6957092547602982596
+      Sofia Sprites_2: -1590060208958696867
+      Sofia Sprites_20: 2952739015018755945
+      Sofia Sprites_21: -5748202104711769244
+      Sofia Sprites_22: -6156326752191017430
+      Sofia Sprites_23: 8035480954163402291
+      Sofia Sprites_24: 5677693450293542196
+      Sofia Sprites_25: 766434526655460308
+      Sofia Sprites_26: 5140518494458479748
+      Sofia Sprites_27: 3841219158202537505
+      Sofia Sprites_28: 8597546244401466657
+      Sofia Sprites_29: -3375253914591869542
+      Sofia Sprites_3: 7583313737133109791
+      Sofia Sprites_30: 7030773672186724403
+      Sofia Sprites_31: -7947880020342282155
+      Sofia Sprites_32: -2071156999057966812
+      Sofia Sprites_33: 5209096203786604149
+      Sofia Sprites_34: -6504182843978340039
+      Sofia Sprites_35: 8216404597724709390
+      Sofia Sprites_4: 882391484528932016
+      Sofia Sprites_5: 3845743939375977875
+      Sofia Sprites_6: -4385677023188075304
+      Sofia Sprites_7: 7984998100508434823
+      Sofia Sprites_8: 1270606717325725432
+      Sofia Sprites_9: -4133700425747683822
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
