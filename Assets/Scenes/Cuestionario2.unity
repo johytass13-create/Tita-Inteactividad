@@ -824,7 +824,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 98390d1b1666849859e9008c86350796, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.3
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -2103,6 +2103,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1006982251}
   m_CullTransparentMesh: 1
+--- !u!1 &1063423599
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1063423600}
+  - component: {fileID: 1063423601}
+  m_Layer: 0
+  m_Name: CambiodeEscena
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1063423600
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1063423599}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1133.7496, y: 164.15808, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1063423601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1063423599}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2c63b3bb24e846e0bcd5c1173afb218, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CambioCueaCuri
 --- !u!1 &1091793003
 GameObject:
   m_ObjectHideFlags: 0
@@ -3778,7 +3822,7 @@ RectTransform:
   m_GameObject: {fileID: 1823226950}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.49395904, y: 0.46490535, z: 0.46490535}
+  m_LocalScale: {x: 0.49395904, y: 0.5112497, z: 0.46490535}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1997934935}
@@ -3928,7 +3972,7 @@ RectTransform:
   m_GameObject: {fileID: 1911002549}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.49373382, y: 0.4646934, z: 0.4646934}
+  m_LocalScale: {x: 0.49373382, y: 0.5112497, z: 0.4646934}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1673592381}
@@ -4534,21 +4578,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1757538933}
-        m_TargetAssemblyTypeName: GestorPregunta3, Assembly-CSharp
-        m_MethodName: CambiarAEscenaCuestionario3
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 766368683}
-        m_TargetAssemblyTypeName: GestorCuestionario, Assembly-CSharp
-        m_MethodName: ReproducirSonidoClick
+      - m_Target: {fileID: 1063423601}
+        m_TargetAssemblyTypeName: CambioCueaCuri, Assembly-CSharp
+        m_MethodName: IrANivel1Curiquingue
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4623,7 +4655,7 @@ RectTransform:
   m_GameObject: {fileID: 2022184309}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.4938978, y: 0.46484497, z: 0.46484497}
+  m_LocalScale: {x: 0.4938978, y: 0.51124966, z: 0.46484497}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 370101859}
@@ -5051,3 +5083,4 @@ SceneRoots:
   - {fileID: 766368684}
   - {fileID: 43183299}
   - {fileID: 1757538932}
+  - {fileID: 1063423600}

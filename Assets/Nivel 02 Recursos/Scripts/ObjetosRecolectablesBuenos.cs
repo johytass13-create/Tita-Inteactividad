@@ -13,7 +13,11 @@ public class ObjetosRecolectablesBuenos : MonoBehaviour
     [Range(0f, 1f)]
     [SerializeField] private float volumen = 1f;
 
+    [Header("Conexión con barra de progreso verde")]
+    [SerializeField] private BarradeProgresoVerde barraVerde;
+
     private bool playerCerca = false;
+    private bool yaRecogido = false;
 
     private bool EsObjetoBuenoValido()
     {
@@ -70,7 +74,7 @@ public class ObjetosRecolectablesBuenos : MonoBehaviour
 
     private void Update()
     {
-        if (!playerCerca || !EsObjetoBuenoValido()) return;
+        if (yaRecogido || !playerCerca || !EsObjetoBuenoValido()) return;
 
         bool presionoR = false;
 
@@ -85,7 +89,14 @@ public class ObjetosRecolectablesBuenos : MonoBehaviour
 
         if (presionoR)
         {
+            yaRecogido = true;
             ReproducirAudioObjeto();
+
+            if (barraVerde != null)
+            {
+                barraVerde.RegistrarObjetoBuenoRecogido();
+            }
+
             Debug.Log("Objeto bueno recogido con R: " + gameObject.name);
             gameObject.SetActive(false);
         }

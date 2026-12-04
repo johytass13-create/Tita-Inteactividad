@@ -824,7 +824,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 0db8ca7df87cf43b9983cb8fe2e9f240, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.8
+  m_Volume: 0.3
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -4508,8 +4508,9 @@ GameObject:
   - component: {fileID: 2007659198}
   - component: {fileID: 2007659197}
   - component: {fileID: 2007659196}
+  - component: {fileID: 2007659199}
   m_Layer: 5
-  m_Name: SiguienteActividad
+  m_Name: SiguienteActividad3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4578,21 +4579,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1077310535}
-        m_TargetAssemblyTypeName: CambiarEscenaCuestionario4, Assembly-CSharp
-        m_MethodName: IrACuestionario4
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 766368683}
-        m_TargetAssemblyTypeName: GestorCuestionario, Assembly-CSharp
-        m_MethodName: ReproducirSonidoClick
+      - m_Target: {fileID: 2007659199}
+        m_TargetAssemblyTypeName: CambioCueaCarb, Assembly-CSharp
+        m_MethodName: IrANivel2Carbunclo
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4640,6 +4629,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2007659194}
   m_CullTransparentMesh: 1
+--- !u!114 &2007659199
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2007659194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a69afd04364dd4162a1ecf704ac7f04f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CambioCueaCarb
 --- !u!1 &2022184309
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,2 +1,17 @@
 fileFormatVersion: 2
 guid: 0a1505cc99c05468bb677df3dee6b31a
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - audioChicha: {instanceID: 0}
+  - audioHiebras: {fileID: 8300000, guid: 7ea544fc6fb36468eb0f52894f69b459, type: 3}
+  - audioLibro: {instanceID: 0}
+  - audioMapa: {instanceID: 0}
+  - audioRondador: {instanceID: 0}
+  - barraVerde: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

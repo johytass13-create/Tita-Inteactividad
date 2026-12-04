@@ -13,7 +13,11 @@ public class ObjetosRecolectablesMalos : MonoBehaviour
     [Range(0f, 1f)]
     [SerializeField] private float volumen = 1f;
 
+    [Header("Conexión con barra de progreso roja")]
+    [SerializeField] private BarradeProgresoRoja barraRoja;
+
     private bool playerCerca = false;
+    private bool yaRecogido = false;
 
     private bool EsObjetoMaloValido()
     {
@@ -70,7 +74,7 @@ public class ObjetosRecolectablesMalos : MonoBehaviour
 
     private void Update()
     {
-        if (!playerCerca || !EsObjetoMaloValido()) return;
+        if (yaRecogido || !playerCerca || !EsObjetoMaloValido()) return;
 
         bool presionoR = false;
 
@@ -85,7 +89,14 @@ public class ObjetosRecolectablesMalos : MonoBehaviour
 
         if (presionoR)
         {
+            yaRecogido = true;
             ReproducirAudioObjeto();
+
+            if (barraRoja != null)
+            {
+                barraRoja.RegistrarObjetoMaloRecogido();
+            }
+
             Debug.Log("Objeto malo recogido con R: " + gameObject.name);
             gameObject.SetActive(false);
         }
