@@ -136,7 +136,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &37814318
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -853,7 +853,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -14, y: 0}
   m_SizeDelta: {x: 3290, y: 1865.0831}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &242767411
@@ -876,7 +876,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 4993175161436338851, guid: 783fa194b70f26142abf9c187ec1f90d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 20e99d815b1d94dbc84747ab2fe1a831, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -1103,7 +1103,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &417758982
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1632,7 +1632,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -94, y: -315}
+  m_AnchoredPosition: {x: -127, y: -315}
   m_SizeDelta: {x: 264, y: 264}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &708950879
@@ -2430,7 +2430,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 143, y: -315}
+  m_AnchoredPosition: {x: 110, y: -315}
   m_SizeDelta: {x: 264, y: 264}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &849863458
@@ -2985,6 +2985,8 @@ MonoBehaviour:
   botonPausa: {fileID: 1767402750}
   menuPausa: {fileID: 1370187042}
   instructionPanel: {fileID: 417758981}
+  sonidoBotonComenzar: {fileID: 0}
+  volumenBotonComenzar: 1
 --- !u!1 &997453249
 GameObject:
   m_ObjectHideFlags: 0
@@ -3042,7 +3044,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3784354207446019778, guid: a9c38b1d76defc34d9fe11f427d1ae70, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 355f3eb8414f4439faa4e01c5c71e7cc, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -3383,7 +3385,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1440269860636659521, guid: ae6354f88eaffb34d9ad5149156226b3, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ae6354f88eaffb34d9ad5149156226b3, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -21019,7 +21021,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1370187043
 RectTransform:
   m_ObjectHideFlags: 0
@@ -21736,7 +21738,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 5155258900632942377, guid: b2098130e64746b42b6b067d85ba383f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b2098130e64746b42b6b067d85ba383f, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

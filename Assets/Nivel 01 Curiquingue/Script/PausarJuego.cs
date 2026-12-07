@@ -1,29 +1,56 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class PausarJuego : MonoBehaviour
 {
+    [Header("Men√∫ de Pausa")]
     public GameObject menuPausa;
     public bool juegoPausado = false;
 
-    [Header("ConfiguraciÛn de Audio")]
+    [Header("Configuraci√≥n de Audio")]
     public AudioClip clipBoton;
+    [Range(0f, 5f)]
+    public float volumenBoton = 1f;
     private AudioSource audioSource;
+
+    private bool cargandoEscena = false;
+
+    private void Awake()
+    {
+        audioSource = GetComponent<AudioSource>();
+        if (audioSource == null)
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+        }
+
+        audioSource.playOnAwake = false;
+        audioSource.loop = false;
+        audioSource.spatialBlend = 0f;
+        audioSource.panStereo = 0f;
+    }
 
     private void Start()
     {
-        audioSource = GetComponent<AudioSource>();
+        Time.timeScale = 1f;
+        juegoPausado = false;
+        cargandoEscena = false;
+
+        if (menuPausa != null)
+        {
+            menuPausa.SetActive(false);
+        }
     }
 
     private void Update()
     {
+        if (cargandoEscena) return;
+
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             if (juegoPausado)
             {
-                Reanudar();
+                Continuar();
             }
             else
             {
@@ -32,55 +59,127 @@ public class PausarJuego : MonoBehaviour
         }
     }
 
-    public void Reanudar()
+    // Bot√≥n Continuar: reanuda el nivel desde donde qued√≥
+    public void Continuar()
     {
-        ReproducirSonido();
-        menuPausa.SetActive(false);
+        if (cargandoEscena) return;
+
+        ReproducirSonido2D(false);
+
+        if (menuPausa != null)
+        {
+            menuPausa.SetActive(false);
+        }
+
         Time.timeScale = 1f;
         juegoPausado = false;
     }
 
+    // Alias por si ya ten√≠as conectado "Reanudar" en alg√∫n bot√≥n
+    public void Reanudar()
+    {
+        Continuar();
+    }
+
     public void Pausar()
     {
-        ReproducirSonido();
-        menuPausa.SetActive(true);
+        if (cargandoEscena) return;
+
+        ReproducirSonido2D(false);
+
+        if (menuPausa != null)
+        {
+            menuPausa.SetActive(true);
+        }
+
         Time.timeScale = 0f;
         juegoPausado = true;
     }
 
-    // MÈtodo para el botÛn de Reiniciar dentro del men˙ de pausa
+    // Bot√≥n Reiniciar: reinicia el nivel actual desde cero
     public void ReiniciarNivel()
     {
-        ReproducirSonido();
+        if (cargandoEscena) return;
+        cargandoEscena = true;
+
+        ReproducirSonido2D(true);
         StartCoroutine(EsperarYReiniciar());
     }
 
-    IEnumerator EsperarYReiniciar()
+    private IEnumerator EsperarYReiniciar()
     {
         yield return new WaitForSecondsRealtime(0.15f);
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
-    // MÈtodo para el botÛn de Ir al Men˙ Principal dentro de la pausa
-    public void IrMenuPrincipal()
+    // Bot√≥n Opciones: reproduce el audio igual que los dem√°s, sin abrir ni hacer nada m√°s
+    public void Opciones()
     {
-        ReproducirSonido();
+        if (cargandoEscena) return;
+        ReproducirSonido2D(false);
+    }
+
+    // Bot√≥n Salir: lleva a la escena MenuInicial
+    public void SalirAlMenu()
+    {
+        if (cargandoEscena) return;
+        cargandoEscena = true;
+
+        ReproducirSonido2D(true);
         StartCoroutine(EsperarYCambiarMenu());
     }
 
-    IEnumerator EsperarYCambiarMenu()
+    // Alias por si ya ten√≠as conectado "IrMenuPrincipal"
+    public void IrMenuPrincipal()
+    {
+        SalirAlMenu();
+    }
+
+    private IEnumerator EsperarYCambiarMenu()
     {
         yield return new WaitForSecondsRealtime(0.15f);
         Time.timeScale = 1f;
-        SceneManager.LoadScene("Menuinicial"); // Reemplaza por el nombre exacto de tu escena de men˙
+        SceneManager.LoadScene("MenuInicial");
     }
 
-    void ReproducirSonido()
+    private void ReproducirSonido2D(bool persistirEntreEscenas)
     {
-        if (audioSource != null && clipBoton != null)
+        if (clipBoton == null) return;
+
+        float vol = Mathf.Max(0f, volumenBoton);
+
+        if (persistirEntreEscenas)
         {
-            audioSource.PlayOneShot(clipBoton);
+            GameObject tempAudio = new GameObject("AudioBotonPausa2D");
+            DontDestroyOnLoad(tempAudio);
+
+            AudioSource tempSource = tempAudio.AddComponent<AudioSource>();
+            tempSource.playOnAwake = false;
+            tempSource.loop = false;
+            tempSource.spatialBlend = 0f;
+            tempSource.panStereo = 0f;
+            tempSource.volume = vol;
+            tempSource.clip = clipBoton;
+            tempSource.Play();
+
+            Destroy(tempAudio, clipBoton.length + 0.25f);
+            return;
+        }
+
+        if (audioSource != null)
+        {
+            audioSource.spatialBlend = 0f;
+            audioSource.panStereo = 0f;
+            audioSource.PlayOneShot(clipBoton, vol);
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (!cargandoEscena)
+        {
+            Time.timeScale = 1f;
         }
     }
 }

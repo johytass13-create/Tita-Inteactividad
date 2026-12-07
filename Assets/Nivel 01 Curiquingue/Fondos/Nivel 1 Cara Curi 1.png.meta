@@ -1,19 +1,25 @@
 fileFormatVersion: 2
-guid: c8225fec4de475a44a022ffc04c5bf2f
+guid: 83b9bcb222f634b3a9c20ef22059aac8
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1199878407792708257
-    second: Recurso 20_0
+      213: -7061931661299760768
+    second: Nivel 1 Cara Curi_0
   - first:
-      213: -4798680328122711009
-    second: Recurso 20_1
+      213: 7987001916249371878
+    second: Nivel 1 Cara Curi_1
   - first:
-      213: 856396699201975484
-    second: Recurso 20_2
+      213: 5890998772239662544
+    second: Nivel 1 Cara Curi_2
   - first:
-      213: 3479312643086349073
-    second: Recurso 20_3
+      213: 8052357127455009809
+    second: Nivel 1 Cara Curi_3
+  - first:
+      213: -1257085503926478555
+    second: Nivel 1 Cara Curi_4
+  - first:
+      213: -6886036012420319876
+    second: Nivel 1 Cara Curi_5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -55,7 +61,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -150,13 +156,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Recurso 20_0
+      name: Nivel 1 Cara Curi_0
       rect:
         serializedVersion: 2
-        x: 88
-        y: 240
-        width: 549
-        height: 601
+        x: 154
+        y: 201
+        width: 423
+        height: 695
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -165,20 +171,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f55bad102fc295fe0800000000000000
-      internalID: -1199878407792708257
+      spriteID: 081c42cd19afefd90800000000000000
+      internalID: -7061931661299760768
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Recurso 20_1
+      name: Nivel 1 Cara Curi_1
       rect:
         serializedVersion: 2
-        x: 30
-        y: 40
-        width: 153
-        height: 114
+        x: 0
+        y: 26
+        width: 152
+        height: 116
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -187,20 +193,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f1447938aa9a76db0800000000000000
-      internalID: -4798680328122711009
+      spriteID: 6e478660de787de60800000000000000
+      internalID: 7987001916249371878
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Recurso 20_2
+      name: Nivel 1 Cara Curi_2
       rect:
         serializedVersion: 2
-        x: 183
-        y: 40
-        width: 216
-        height: 114
+        x: 152
+        y: 4
+        width: 171
+        height: 141
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -209,20 +215,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: cb430c2b24882eb00800000000000000
-      internalID: 856396699201975484
+      spriteID: 0dd7b97eb2801c150800000000000000
+      internalID: 5890998772239662544
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Recurso 20_3
+      name: Nivel 1 Cara Curi_3
       rect:
         serializedVersion: 2
-        x: 399
-        y: 40
-        width: 264
-        height: 114
+        x: 322
+        y: 26
+        width: 80
+        height: 92
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -231,8 +237,52 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 113ffa92a60094030800000000000000
-      internalID: 3479312643086349073
+      spriteID: 11c6a8ae428bfbf60800000000000000
+      internalID: 8052357127455009809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nivel 1 Cara Curi_4
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 26
+        width: 36
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5295b2ef46fed8ee0800000000000000
+      internalID: -1257085503926478555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nivel 1 Cara Curi_5
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 0
+        width: 314
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c75b3210bb2ef60a0800000000000000
+      internalID: -6886036012420319876
       vertices: []
       indices: 
       edges: []
@@ -251,10 +301,12 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Recurso 20_0: -1199878407792708257
-      Recurso 20_1: -4798680328122711009
-      Recurso 20_2: 856396699201975484
-      Recurso 20_3: 3479312643086349073
+      Nivel 1 Cara Curi_0: -7061931661299760768
+      Nivel 1 Cara Curi_1: 7987001916249371878
+      Nivel 1 Cara Curi_2: 5890998772239662544
+      Nivel 1 Cara Curi_3: 8052357127455009809
+      Nivel 1 Cara Curi_4: -1257085503926478555
+      Nivel 1 Cara Curi_5: -6886036012420319876
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

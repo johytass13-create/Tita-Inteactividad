@@ -17,7 +17,11 @@ public class Player : MonoBehaviour
     public AudioClip clipMensaje;         // Sonido al recoger un mensaje
     public AudioClip clipElectrocutar;    // Sonido al chocar con una nube
     public AudioClip clipBoton;           // Sonido genérico para botones
+    [Range(0f, 5f)]
+    public float volumenClipBoton = 1f;
     public AudioClip clipBotonComenzar;  // Sonido específico al pulsar el botón Comenzar
+    [Range(0f, 5f)]
+    public float volumenClipBotonComenzar = 1f;
 
     public float floatAmplitude = 2f;
     public float floatFrequency = 3f;
@@ -96,12 +100,14 @@ public class Player : MonoBehaviour
 
     public void ReproducirSonidoBotonComenzar()
     {
-        AudioClip clipAUsar = clipBotonComenzar != null ? clipBotonComenzar : clipBoton;
+        bool usaClipComenzar = clipBotonComenzar != null;
+        AudioClip clipAUsar = usaClipComenzar ? clipBotonComenzar : clipBoton;
+        float volumenAUsar = Mathf.Max(0f, usaClipComenzar ? volumenClipBotonComenzar : volumenClipBoton);
         AudioSource fuenteBotones = botonAudioSource != null ? botonAudioSource : audioSource;
 
         if (fuenteBotones != null && clipAUsar != null)
         {
-            fuenteBotones.PlayOneShot(clipAUsar);
+            fuenteBotones.PlayOneShot(clipAUsar, volumenAUsar);
         }
     }
 
@@ -138,7 +144,7 @@ public class Player : MonoBehaviour
             }
             Destroy(collision.gameObject); // Elimina el mensaje de la escena
 
-            if (puntosMensajes >= 5)
+            if (puntosMensajes >= 10)
             {
                 GanarJuego();
             }
@@ -231,7 +237,7 @@ public class Player : MonoBehaviour
 
         if (fuenteBotones != null && clipBoton != null)
         {
-            fuenteBotones.PlayOneShot(clipBoton);
+            fuenteBotones.PlayOneShot(clipBoton, Mathf.Max(0f, volumenClipBoton));
         }
     }
 

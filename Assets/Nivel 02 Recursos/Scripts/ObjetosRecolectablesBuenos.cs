@@ -10,14 +10,42 @@ public class ObjetosRecolectablesBuenos : MonoBehaviour
     [SerializeField] private AudioClip audioMapa;
     [SerializeField] private AudioClip audioRondador;
 
+    [Header("Volumen individual por objeto bueno")]
     [Range(0f, 1f)]
-    [SerializeField] private float volumen = 1f;
+    [SerializeField] private float volumenChicha = 1f;
+
+    [Range(0f, 1f)]
+    [SerializeField] private float volumenHiebras = 1f;
+
+    [Range(0f, 1f)]
+    [SerializeField] private float volumenLibro = 1f;
+
+    [Range(0f, 1f)]
+    [SerializeField] private float volumenMapa = 1f;
+
+    [Range(0f, 1f)]
+    [SerializeField] private float volumenRondador = 1f;
 
     [Header("Conexión con barra de progreso verde")]
     [SerializeField] private BarradeProgresoVerde barraVerde;
 
+    private AudioSource audioSource2D;
     private bool playerCerca = false;
     private bool yaRecogido = false;
+
+    private void Awake()
+    {
+        audioSource2D = GetComponent<AudioSource>();
+        if (audioSource2D == null)
+        {
+            audioSource2D = gameObject.AddComponent<AudioSource>();
+        }
+
+        audioSource2D.playOnAwake = false;
+        audioSource2D.loop = false;
+        audioSource2D.spatialBlend = 0f; // 0 = 2D puro, centrado en ambos oídos
+        audioSource2D.panStereo = 0f;    // Sin paneo lateral izquierdo/derecho
+    }
 
     private bool EsObjetoBuenoValido()
     {
@@ -47,13 +75,45 @@ public class ObjetosRecolectablesBuenos : MonoBehaviour
         }
     }
 
+    private float ObtenerVolumenPorNombre()
+    {
+        switch (gameObject.name)
+        {
+            case "Chicha":
+                return volumenChicha;
+            case "Hiebras":
+                return volumenHiebras;
+            case "Libro":
+                return volumenLibro;
+            case "Mapa":
+                return volumenMapa;
+            case "Rondador":
+                return volumenRondador;
+            default:
+                return 1f;
+        }
+    }
+
     private void ReproducirAudioObjeto()
     {
         AudioClip clip = ObtenerAudioPorNombre();
         if (clip == null) return;
 
-        Vector3 posicionAudio = Camera.main != null ? Camera.main.transform.position : transform.position;
-        AudioSource.PlayClipAtPoint(clip, posicionAudio, volumen);
+        float volumenActual = ObtenerVolumenPorNombre();
+
+        // Si el objeto se va a desactivar justo después con SetActive(false),
+        // reproducimos en un objeto temporal 2D para que no se corte el audio.
+        GameObject tempAudioObj = new GameObject("Audio2D_" + gameObject.name);
+        AudioSource tempSource = tempAudioObj.AddComponent<AudioSource>();
+        tempSource.playOnAwake = false;
+        tempSource.loop = false;
+        tempSource.spatialBlend = 0f;
+        tempSource.panStereo = 0f;
+        tempSource.volume = volumenActual;
+        tempSource.clip = clip;
+        tempSource.Play();
+
+        Destroy(tempAudioObj, clip.length + 0.25f);
     }
 
     private void OnTriggerEnter2D(Collider2D other)

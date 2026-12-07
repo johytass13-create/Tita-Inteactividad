@@ -1,16 +1,28 @@
 fileFormatVersion: 2
-guid: 479954e939e0952458e880fb0b56ead8
+guid: 5ed10e75f364f4d9e9b9701200be4ff4
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2213660310655508481
-    second: Recurso 21_0
+      213: -1740619763235553392
+    second: Logo MimiKids_0
   - first:
-      213: -8743249058311124766
-    second: Recurso 21_1
+      213: 1166219815059899476
+    second: Logo MimiKids_1
   - first:
-      213: -5652508253195819737
-    second: Recurso 21_2
+      213: 6996200712775059876
+    second: Logo MimiKids_2
+  - first:
+      213: -5208742230166086010
+    second: Logo MimiKids_3
+  - first:
+      213: 6247866881712568751
+    second: Logo MimiKids_4
+  - first:
+      213: -7351646196797723496
+    second: Logo MimiKids_5
+  - first:
+      213: 7982357615836520277
+    second: Logo MimiKids_6
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -147,13 +159,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Recurso 21_0
+      name: Logo MimiKids_0
       rect:
         serializedVersion: 2
-        x: 58
-        y: 227
-        width: 602
-        height: 681
+        x: 85
+        y: 335
+        width: 243
+        height: 95
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -162,20 +174,42 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fff5ff90daf7741e0800000000000000
-      internalID: -2213660310655508481
+      spriteID: 09ff15b2c8318d7e0800000000000000
+      internalID: -1740619763235553392
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Recurso 21_1
+      name: Logo MimiKids_1
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 364
+        width: 222
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 454caae2ebe3f2010800000000000000
+      internalID: 1166219815059899476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Logo MimiKids_2
       rect:
         serializedVersion: 2
         x: 0
-        y: 40
-        width: 377
-        height: 115
+        y: 189
+        width: 149
+        height: 134
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -184,20 +218,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2e8c8902e4db9a680800000000000000
-      internalID: -8743249058311124766
+      spriteID: 4a9ca461b7f771160800000000000000
+      internalID: 6996200712775059876
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Recurso 21_2
+      name: Logo MimiKids_3
       rect:
         serializedVersion: 2
-        x: 378
-        y: 12
-        width: 339
-        height: 142
+        x: 163
+        y: 191
+        width: 38
+        height: 132
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -206,8 +240,74 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 725ac4621b14e81b0800000000000000
-      internalID: -5652508253195819737
+      spriteID: 68edf5ce984d6b7b0800000000000000
+      internalID: -5208742230166086010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Logo MimiKids_4
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 191
+        width: 151
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa9b76883d1e4b650800000000000000
+      internalID: 6247866881712568751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Logo MimiKids_5
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 191
+        width: 37
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89c25851cb4b9f990800000000000000
+      internalID: -7351646196797723496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Logo MimiKids_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 410
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55fd11295f707ce60800000000000000
+      internalID: 7982357615836520277
       vertices: []
       indices: 
       edges: []
@@ -226,9 +326,13 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Recurso 21_0: -2213660310655508481
-      Recurso 21_1: -8743249058311124766
-      Recurso 21_2: -5652508253195819737
+      Logo MimiKids_0: -1740619763235553392
+      Logo MimiKids_1: 1166219815059899476
+      Logo MimiKids_2: 6996200712775059876
+      Logo MimiKids_3: -5208742230166086010
+      Logo MimiKids_4: 6247866881712568751
+      Logo MimiKids_5: -7351646196797723496
+      Logo MimiKids_6: 7982357615836520277
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

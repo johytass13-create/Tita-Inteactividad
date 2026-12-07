@@ -7,7 +7,7 @@ EditorBuildSettings:
   m_Scenes:
   - enabled: 1
     path: Assets/Scenes/Menuinicial.unity
-    guid: a2493921aa94474449574415885655e2
+    guid: 76433562912c6461681d8cca4003693c
   - enabled: 1
     path: Assets/Scenes/Cuestionario2.unity
     guid: 54a24f52b976144c98ee93272b5e8e3c
@@ -23,12 +23,6 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Cuestionario4.unity
     guid: 777eef548d96e46c3ad2b663a30e339e
-  - enabled: 1
-    path: Assets/Scenes/Nivel3Chuzalongo.unity
-    guid: 6f74842bad307475fbb1e8e13187f649
-  - enabled: 0
-    path: Assets/Scenes/Referencia Unity.unity
-    guid: e2271bd3167413048bbfa90a72cf3dc0
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

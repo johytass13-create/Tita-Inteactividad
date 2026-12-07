@@ -1,28 +1,16 @@
 fileFormatVersion: 2
-guid: ec41b3df38bc8a040ba8662ae585ca97
+guid: cc2b96c1865984f40a04932c6dce04f8
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 91824814611606201
-    second: Recurso 19_0
+      213: -4102754889031523178
+    second: Nivel 3 Cara Chuzalongo_0
   - first:
-      213: -2500915242204510929
-    second: Recurso 19_1
+      213: 6344112900580860676
+    second: Nivel 3 Cara Chuzalongo_1
   - first:
-      213: -3997555292490258939
-    second: Recurso 19_2
-  - first:
-      213: -1754498670954276008
-    second: Recurso 19_3
-  - first:
-      213: -2539510090907264378
-    second: Recurso 19_4
-  - first:
-      213: 8868589610019968910
-    second: Recurso 19_5
-  - first:
-      213: 8545280281582080283
-    second: Recurso 19_6
+      213: -6853510885140676431
+    second: Nivel 3 Cara Chuzalongo_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -159,13 +147,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Recurso 19_0
+      name: Nivel 3 Cara Chuzalongo_0
       rect:
         serializedVersion: 2
-        x: 148
-        y: 210
-        width: 435
-        height: 702
+        x: 60
+        y: 207
+        width: 603
+        height: 695
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -174,20 +162,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9baad70be2a364100800000000000000
-      internalID: 91824814611606201
+      spriteID: 69467ce6a261017c0800000000000000
+      internalID: -4102754889031523178
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Recurso 19_1
+      name: Nivel 3 Cara Chuzalongo_1
       rect:
         serializedVersion: 2
         x: 0
-        y: 40
-        width: 152
-        height: 114
+        y: 26
+        width: 377
+        height: 115
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -196,20 +184,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f254a0f66d6fa4dd0800000000000000
-      internalID: -2500915242204510929
+      spriteID: 403681e0211da0850800000000000000
+      internalID: 6344112900580860676
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Recurso 19_2
+      name: Nivel 3 Cara Chuzalongo_2
       rect:
         serializedVersion: 2
-        x: 152
-        y: 17
-        width: 171
-        height: 140
+        x: 378
+        y: 0
+        width: 338
+        height: 141
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -218,96 +206,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 506a22534a4d588c0800000000000000
-      internalID: -3997555292490258939
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Recurso 19_3
-      rect:
-        serializedVersion: 2
-        x: 322
-        y: 40
-        width: 80
-        height: 91
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 85b10e621c4c6a7e0800000000000000
-      internalID: -1754498670954276008
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Recurso 19_4
-      rect:
-        serializedVersion: 2
-        x: 399
-        y: 40
-        width: 37
-        height: 117
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 68ad3f7f609d1ccd0800000000000000
-      internalID: -2539510090907264378
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Recurso 19_5
-      rect:
-        serializedVersion: 2
-        x: 437
-        y: 12
-        width: 156
-        height: 121
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e87d5f3334f831b70800000000000000
-      internalID: 8868589610019968910
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Recurso 19_6
-      rect:
-        serializedVersion: 2
-        x: 591
-        y: 40
-        width: 160
-        height: 93
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b1199d9242fe69670800000000000000
-      internalID: 8545280281582080283
+      spriteID: 1b0cae2592073e0a0800000000000000
+      internalID: -6853510885140676431
       vertices: []
       indices: 
       edges: []
@@ -326,13 +226,9 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Recurso 19_0: 91824814611606201
-      Recurso 19_1: -2500915242204510929
-      Recurso 19_2: -3997555292490258939
-      Recurso 19_3: -1754498670954276008
-      Recurso 19_4: -2539510090907264378
-      Recurso 19_5: 8868589610019968910
-      Recurso 19_6: 8545280281582080283
+      Nivel 3 Cara Chuzalongo_0: -4102754889031523178
+      Nivel 3 Cara Chuzalongo_1: 6344112900580860676
+      Nivel 3 Cara Chuzalongo_2: -6853510885140676431
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

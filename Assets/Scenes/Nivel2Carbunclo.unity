@@ -502,7 +502,11 @@ MonoBehaviour:
   audioLibro: {fileID: 8300000, guid: 959f80bc000fd4dc8ad7857e9c57406d, type: 3}
   audioMapa: {fileID: 0}
   audioRondador: {fileID: 0}
-  volumen: 1
+  volumenChicha: 1
+  volumenHiebras: 1
+  volumenLibro: 0.2
+  volumenMapa: 1
+  volumenRondador: 1
   barraVerde: {fileID: 1826843162}
 --- !u!58 &94890069
 CircleCollider2D:
@@ -565,13 +569,25 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 581605950140953784, guid: f0dde04f89ab0406298c602110e628e7, type: 3}
+      propertyPath: jumpVolume
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 581605950140953784, guid: f0dde04f89ab0406298c602110e628e7, type: 3}
+      propertyPath: footstepClip
+      value: 
+      objectReference: {fileID: 8300000, guid: a001b904bfbd645c1bf7057e7dc28c42, type: 3}
+    - target: {fileID: 581605950140953784, guid: f0dde04f89ab0406298c602110e628e7, type: 3}
+      propertyPath: footstepStride
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 581605950140953784, guid: f0dde04f89ab0406298c602110e628e7, type: 3}
       propertyPath: footstepClips.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 581605950140953784, guid: f0dde04f89ab0406298c602110e628e7, type: 3}
       propertyPath: 'footstepClips.Array.data[0]'
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 8300000, guid: a001b904bfbd645c1bf7057e7dc28c42, type: 3}
     - target: {fileID: 581605950140953784, guid: f0dde04f89ab0406298c602110e628e7, type: 3}
       propertyPath: 'footstepClips.Array.data[1]'
       value: 
@@ -758,11 +774,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6979650397637699344, guid: f0dde04f89ab0406298c602110e628e7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -14
+      value: -14.96
       objectReference: {fileID: 0}
     - target: {fileID: 6979650397637699344, guid: f0dde04f89ab0406298c602110e628e7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -7.41
+      value: -7.36
       objectReference: {fileID: 0}
     - target: {fileID: 6979650397637699344, guid: f0dde04f89ab0406298c602110e628e7, type: 3}
       propertyPath: m_LocalPosition.z
@@ -820,6 +836,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -0.637
       objectReference: {fileID: 0}
+    - target: {fileID: 8455794084555581129, guid: f0dde04f89ab0406298c602110e628e7, type: 3}
+      propertyPath: pauseAction
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 9128761042896281153, guid: f0dde04f89ab0406298c602110e628e7, type: 3}
       propertyPath: MinDistance
       value: 1.9636348
@@ -830,6 +850,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6979650397637699344, guid: f0dde04f89ab0406298c602110e628e7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 929699087}
+    - targetCorrespondingSourceObject: {fileID: 6979650397637699344, guid: f0dde04f89ab0406298c602110e628e7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1255546646}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 2836341775375296590, guid: f0dde04f89ab0406298c602110e628e7, type: 3}
       insertIndex: -1
@@ -837,9 +860,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2836341775375296590, guid: f0dde04f89ab0406298c602110e628e7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2131830655}
-    - targetCorrespondingSourceObject: {fileID: 2836341775375296590, guid: f0dde04f89ab0406298c602110e628e7, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2131830663}
     - targetCorrespondingSourceObject: {fileID: 2836341775375296590, guid: f0dde04f89ab0406298c602110e628e7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2131830662}
@@ -960,7 +980,11 @@ MonoBehaviour:
   audioSoldeoro: {fileID: 8300000, guid: fecbc291b19d24a289cdc645388e2626, type: 3}
   audioMonedas: {fileID: 0}
   audioRetablas: {fileID: 0}
-  volumen: 1
+  volumenCondongos: 1
+  volumenPrendedores: 1
+  volumenSoldeoro: 1
+  volumenMonedas: 1
+  volumenRetablas: 1
   barraRoja: {fileID: 1375531843}
 --- !u!58 &126733204
 CircleCollider2D:
@@ -1109,7 +1133,11 @@ MonoBehaviour:
   audioSoldeoro: {fileID: 0}
   audioMonedas: {fileID: 0}
   audioRetablas: {fileID: 0}
-  volumen: 1
+  volumenCondongos: 1
+  volumenPrendedores: 0.2
+  volumenSoldeoro: 1
+  volumenMonedas: 1
+  volumenRetablas: 1
   barraRoja: {fileID: 1375531843}
 --- !u!58 &136144265
 CircleCollider2D:
@@ -1229,6 +1257,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 1453393428}
+        m_TargetAssemblyTypeName: UIPausaScript, Assembly-CSharp
+        m_MethodName: AlPulsarBotonSalir
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 1453393428}
         m_TargetAssemblyTypeName: UIPausaScript, Assembly-CSharp
         m_MethodName: AlPulsarBotonSalir
@@ -1502,7 +1542,11 @@ MonoBehaviour:
   audioLibro: {fileID: 0}
   audioMapa: {fileID: 8300000, guid: 5f170d34906a845a1abcb5eb332ac5b9, type: 3}
   audioRondador: {fileID: 0}
-  volumen: 1
+  volumenChicha: 1
+  volumenHiebras: 1
+  volumenLibro: 1
+  volumenMapa: 0.6
+  volumenRondador: 1
   barraVerde: {fileID: 1826843162}
 --- !u!58 &388286629
 CircleCollider2D:
@@ -1629,7 +1673,7 @@ GameObject:
   - component: {fileID: 551612017}
   m_Layer: 0
   m_Name: Fondo
-  m_TagString: Untagged
+  m_TagString: Suelo
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2145,7 +2189,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 720363592}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1826843162}
+        m_TargetAssemblyTypeName: BarradeProgresoVerde, Assembly-CSharp
+        m_MethodName: ContinuarACuestionario4
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &720363592
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2385,7 +2441,11 @@ MonoBehaviour:
   audioLibro: {fileID: 0}
   audioMapa: {fileID: 0}
   audioRondador: {fileID: 0}
-  volumen: 1
+  volumenChicha: 1
+  volumenHiebras: 0.5
+  volumenLibro: 1
+  volumenMapa: 1
+  volumenRondador: 1
   barraVerde: {fileID: 1826843162}
 --- !u!58 &741178469
 CircleCollider2D:
@@ -2549,7 +2609,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 2865190024394297126, guid: a33d26d755fd0b845b9f1b6438a1070d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a33d26d755fd0b845b9f1b6438a1070d, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -2611,6 +2671,7 @@ GameObject:
   - component: {fileID: 951891465}
   - component: {fileID: 951891464}
   - component: {fileID: 951891463}
+  - component: {fileID: 951891468}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -2762,12 +2823,109 @@ Transform:
   m_GameObject: {fileID: 951891462}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -14, y: -7.41, z: -17.8}
+  m_LocalPosition: {x: -14.959999, y: -7.36, z: -17.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &951891468
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 951891462}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: e1e6f6ac6371e461b85f8d6fb66899d3, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &965213250
 GameObject:
   m_ObjectHideFlags: 0
@@ -2856,7 +3014,7 @@ Transform:
   m_GameObject: {fileID: 965213250}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -221.44, y: -244.93, z: 0}
+  m_LocalPosition: {x: -221.58, y: -244.79, z: 0}
   m_LocalScale: {x: 0.18683, y: 0.18683, z: 0.18683}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2874,12 +3032,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a1505cc99c05468bb677df3dee6b31a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjetosRecolectables
-  audioChicha: {fileID: 8300000, guid: edd7ccaa94bb742f7a290b7367995c6a, type: 3}
+  audioChicha: {fileID: 8300000, guid: 70048198a68c247a6ac3867bb3673ed9, type: 3}
   audioHiebras: {fileID: 0}
   audioLibro: {fileID: 0}
   audioMapa: {fileID: 0}
   audioRondador: {fileID: 0}
-  volumen: 1
+  volumenChicha: 0.5
+  volumenHiebras: 1
+  volumenLibro: 1
+  volumenMapa: 1
+  volumenRondador: 1
   barraVerde: {fileID: 1826843162}
 --- !u!58 &965213254
 CircleCollider2D:
@@ -3037,7 +3199,7 @@ MonoBehaviour:
   menuPausa: {fileID: 0}
   instructionPanel: {fileID: 417758981}
   sonidoBotonComenzar: {fileID: 8300000, guid: 54fd766a004aa8547a1e7d456e90e354, type: 3}
-  volumenBotonComenzar: 1
+  volumenBotonComenzar: 0.4
 --- !u!1 &1068202982
 GameObject:
   m_ObjectHideFlags: 0
@@ -3468,6 +3630,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1453393428}
         m_TargetAssemblyTypeName: UIPausaScript, Assembly-CSharp
         m_MethodName: ReproducirSonidoBotonCasa
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1453393428}
+        m_TargetAssemblyTypeName: UIPausaScript, Assembly-CSharp
+        m_MethodName: AlPulsarBotonCasa
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -20863,6 +21037,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1238350344}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1255546645
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1255546646}
+  m_Layer: 6
+  m_Name: PuntoSuelo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1255546646
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1255546645}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -1.651, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 117043055}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1260753072
 GameObject:
   m_ObjectHideFlags: 0
@@ -20974,7 +21179,11 @@ MonoBehaviour:
   audioSoldeoro: {fileID: 0}
   audioMonedas: {fileID: 0}
   audioRetablas: {fileID: 8300000, guid: c7eeb2dd268aa45c4b6550908bf27d79, type: 3}
-  volumen: 1
+  volumenCondongos: 1
+  volumenPrendedores: 1
+  volumenSoldeoro: 1
+  volumenMonedas: 1
+  volumenRetablas: 0.6
   barraRoja: {fileID: 1375531843}
 --- !u!58 &1260753076
 CircleCollider2D:
@@ -21335,7 +21544,7 @@ MonoBehaviour:
   volumenAudioBotonRepetir: 1
   audioDerrota: {fileID: 8300000, guid: 1eec36bc8a95a475ca9415d7ba35e07b, type: 3}
   delayAudioDerrota: 1
-  volumenAudioDerrota: 1
+  volumenAudioDerrota: 0.2
 --- !u!1 &1379899507
 GameObject:
   m_ObjectHideFlags: 0
@@ -21740,6 +21949,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9468d70b0cbd4b45af2ca00478e7503, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIPausaScript
+  nombreEscenaMenu: Menuinicial
   botonReanudar: {fileID: 64281988}
   botonOpciones: {fileID: 672897880}
   botonReiniciar: {fileID: 1975688663}
@@ -21883,11 +22093,11 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1868219431}
   - {fileID: 136144262}
-  - {fileID: 126733201}
-  - {fileID: 1835314449}
+  - {fileID: 1868219431}
   - {fileID: 1260753073}
+  - {fileID: 1835314449}
+  - {fileID: 126733201}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1574191795
@@ -22020,6 +22230,7 @@ MonoBehaviour:
   menuPausa: {fileID: 0}
   juegoPausado: 0
   clipBoton: {fileID: 8300000, guid: 54fd766a004aa8547a1e7d456e90e354, type: 3}
+  volumenBoton: 1
 --- !u!4 &1574191798
 Transform:
   m_ObjectHideFlags: 0
@@ -22082,17 +22293,17 @@ MonoBehaviour:
   musicGroup: {fileID: -1388303526965537018, guid: 93ecc3ce3e633438296f94114b1bd2eb, type: 2}
   ambienceGroup: {fileID: 5059764253823724997, guid: 93ecc3ce3e633438296f94114b1bd2eb, type: 2}
   levelMusic: {fileID: 8300000, guid: 6d19b1c5afedb458bbf1c5e192c80f51, type: 3}
-  levelMusicVolume: 0.2
+  levelMusicVolume: 0.14
   ambience: {fileID: 8300000, guid: 025c3983dae584f788fefc085337c1fb, type: 3}
   ambienceVolume: 0.2
   fadeDuration: 1.5
   stingerFadeOut: 0.3
   player: {fileID: 2131830646}
   eliminationCue: {fileID: 8300000, guid: 5d41f2f969d1b4c3fae3bb30b43dc962, type: 3}
-  eliminationCueVolume: 0.546
+  eliminationCueVolume: 0.12
   eliminationFadeOut: 0.35
   respawnCue: {fileID: 8300000, guid: 072c2f2b10a414be4befad82f1ae998c, type: 3}
-  respawnCueVolume: 1
+  respawnCueVolume: 0.16
   respawnFadeIn: 0.8
 --- !u!1 &1739479887
 GameObject:
@@ -22205,7 +22416,11 @@ MonoBehaviour:
   audioLibro: {fileID: 0}
   audioMapa: {fileID: 0}
   audioRondador: {fileID: 8300000, guid: 6674fd689636b4d2c8f723aba71decf4, type: 3}
-  volumen: 1
+  volumenChicha: 1
+  volumenHiebras: 1
+  volumenLibro: 1
+  volumenMapa: 1
+  volumenRondador: 0.12
   barraVerde: {fileID: 1826843162}
 --- !u!58 &1739479891
 CircleCollider2D:
@@ -22525,9 +22740,10 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 25ae75efd88dc407d9e026ddf5a2526a, type: 3}
   metaObjetosBuenos: 5
   bannerVictoria: {fileID: 272190359}
+  nombreEscenaSiguiente: Cuestionario4
   audioVictoria: {fileID: 8300000, guid: 2c68a5fac8fc64fad80e772cbca3d820, type: 3}
   delayAudioVictoria: 1
-  volumenAudioVictoria: 1
+  volumenAudioVictoria: 0.3
 --- !u!1 &1835314448
 GameObject:
   m_ObjectHideFlags: 0
@@ -22639,7 +22855,11 @@ MonoBehaviour:
   audioSoldeoro: {fileID: 0}
   audioMonedas: {fileID: 8300000, guid: a05a83eeed4c34b9ab15db9ba91d0562, type: 3}
   audioRetablas: {fileID: 0}
-  volumen: 1
+  volumenCondongos: 1
+  volumenPrendedores: 1
+  volumenSoldeoro: 1
+  volumenMonedas: 0.2
+  volumenRetablas: 1
   barraRoja: {fileID: 1375531843}
 --- !u!58 &1835314452
 CircleCollider2D:
@@ -22878,7 +23098,11 @@ MonoBehaviour:
   audioSoldeoro: {fileID: 0}
   audioMonedas: {fileID: 0}
   audioRetablas: {fileID: 0}
-  volumen: 1
+  volumenCondongos: 0.55
+  volumenPrendedores: 1
+  volumenSoldeoro: 1
+  volumenMonedas: 1
+  volumenRetablas: 1
   barraRoja: {fileID: 1375531843}
 --- !u!58 &1868219434
 CircleCollider2D:
@@ -23762,7 +23986,7 @@ Transform:
   m_GameObject: {fileID: 2119353777}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -14, y: -7.41, z: -17.8}
+  m_LocalPosition: {x: -14.959999, y: -7.36, z: -17.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -23909,30 +24133,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &2131830663
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1460034163}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a0a7db696aaff449da583cedd1482954, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Footstepsaudio
-  audioSource: {fileID: 2131830662}
-  clipCaminata: {fileID: 8300000, guid: a001b904bfbd645c1bf7057e7dc28c42, type: 3}
-  reproducirEnLoop: 1
-  volumen: 1
-  rb2D: {fileID: 0}
-  velocidadMinima: 0.1
-  requiereEstarEnSuelo: 1
-  capaSuelo:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  puntoSuelo: {fileID: 0}
-  radioDeteccionSuelo: 0.2
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -23942,15 +24142,15 @@ SceneRoots:
   - {fileID: 1868396802}
   - {fileID: 1907996664}
   - {fileID: 1607342453}
-  - {fileID: 970391737}
   - {fileID: 1574191798}
   - {fileID: 2096858799}
   - {fileID: 117043054}
   - {fileID: 551612018}
   - {fileID: 1379899509}
   - {fileID: 1753471170}
-  - {fileID: 1417965550}
+  - {fileID: 970391737}
+  - {fileID: 1453393427}
   - {fileID: 656337137}
+  - {fileID: 1417965550}
   - {fileID: 319474182}
   - {fileID: 1515955202}
-  - {fileID: 1453393427}

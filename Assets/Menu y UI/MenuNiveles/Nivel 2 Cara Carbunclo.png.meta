@@ -1,10 +1,19 @@
 fileFormatVersion: 2
-guid: 072d478b042abb140bc1d1e2c56b0dbf
+guid: f8b060751305e417aa971a9dd8d7bc5a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6646779852644357492
-    second: Recurso 44_0
+      213: 6040948784804411362
+    second: Nivel 2 Cara Carbunclo_0
+  - first:
+      213: -4506162214111860005
+    second: Nivel 2 Cara Carbunclo_1
+  - first:
+      213: -2600174788698190307
+    second: Nivel 2 Cara Carbunclo_2
+  - first:
+      213: -2369569222534772682
+    second: Nivel 2 Cara Carbunclo_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +55,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -141,13 +150,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Recurso 44_0
+      name: Nivel 2 Cara Carbunclo_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 5118
-        height: 1737
+        x: 61
+        y: 209
+        width: 535
+        height: 583
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -156,8 +165,74 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c8ae8eea0f4e1c3a0800000000000000
-      internalID: -6646779852644357492
+      spriteID: 2e73898d9e2c5d350800000000000000
+      internalID: 6040948784804411362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nivel 2 Cara Carbunclo_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 152
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bda23974755e671c0800000000000000
+      internalID: -4506162214111860005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nivel 2 Cara Carbunclo_2
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 0
+        width: 215
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1ec7b55ec25aebd0800000000000000
+      internalID: -2600174788698190307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nivel 2 Cara Carbunclo_3
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 0
+        width: 263
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 638cd1cb8599d1fd0800000000000000
+      internalID: -2369569222534772682
       vertices: []
       indices: 
       edges: []
@@ -166,7 +241,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -176,7 +251,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Recurso 44_0: -6646779852644357492
+      Nivel 2 Cara Carbunclo_0: 6040948784804411362
+      Nivel 2 Cara Carbunclo_1: -4506162214111860005
+      Nivel 2 Cara Carbunclo_2: -2600174788698190307
+      Nivel 2 Cara Carbunclo_3: -2369569222534772682
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

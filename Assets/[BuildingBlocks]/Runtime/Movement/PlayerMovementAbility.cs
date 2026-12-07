@@ -64,14 +64,12 @@ namespace Blocks.Movement
         [SerializeField] float runDustInterval = 0.25f;
 
         [Header("Audio")]
-        [Tooltip("Plays the movement sounds. Leave empty to use the AudioSource on this GameObject.")]
+        [Tooltip("Plays the jump and land sounds. Leave empty to use the AudioSource on this GameObject.")]
         [SerializeField] AudioSource audioSource;
-        [Tooltip("Footstep sounds — one is picked at random per step, so a handful keeps walking from sounding looped.")]
-        [SerializeField] AudioClip[] footstepClips;
-        [Tooltip("Ground covered between footsteps, in units. Measuring in distance rather than time keeps the steps in sync with the legs whether walking or sprinting.")]
-        [SerializeField] float footstepStride = 1.75f;
-        [Tooltip("1 is the clip's own level; above that boosts it. Footstep recordings are usually mastered far quieter than music, so they need the boost to be heard at all.")]
-        [SerializeField][Range(0f, 5f)] float footstepVolume = 3f;
+        [Tooltip("Single audio clip containing the footsteps rhythm; loops while walking/running on the ground.")]
+        [SerializeField] AudioClip footstepClip;
+        [Tooltip("Volume for the looping footstep clip.")]
+        [SerializeField][Range(0f, 5f)] float footstepVolume = 1f;
         [Tooltip("Played once when a jump starts.")]
         [SerializeField] AudioClip jumpClip;
         [SerializeField][Range(0f, 5f)] float jumpVolume = 2.5f;
@@ -86,8 +84,8 @@ namespace Blocks.Movement
         float m_HorizontalSpeed;
         bool m_CanCutJump;
         float m_RunDustTimer;
-        float m_DistanceSinceFootstep;
         AudioHelper m_Audio;
+        AudioSource m_FootstepSource;
 
         protected override void OnInitialize()
         {
@@ -103,18 +101,22 @@ namespace Blocks.Movement
 
         protected override void OnCleanup()
         {
+            StopFootsteps();
+
             if (Character != null)
             {
                 Character.OnLanded -= HandleLanded;
             }
         }
 
+        void OnDisable()
+        {
+            StopFootsteps();
+        }
+
         protected override void OnRespawn()
         {
-            // Momentum survives elimination, and TickLocomotion decelerates from wherever it left off
-            // rather than starting at rest, so without this a sprint into a pit respawns mid-slide.
-            // m_DistanceSinceFootstep is left alone: TickFootsteps re-primes it on the first tick at
-            // rest, and to half a stride rather than to zero.
+            StopFootsteps();
             m_HorizontalSpeed = 0f;
             m_CanCutJump = false;
             m_RunDustTimer = 0f;
@@ -122,6 +124,12 @@ namespace Blocks.Movement
 
         protected override void OnUpdate()
         {
+            if (Time.timeScale <= 0f || AudioListener.pause)
+            {
+                StopFootsteps();
+                return;
+            }
+
             float deltaTime = Time.deltaTime;
 
             if (!Character.IsGrounded)
@@ -160,7 +168,7 @@ namespace Blocks.Movement
             Character.AddMovement(new Vector2(m_HorizontalSpeed, 0f));
 
             TickRunDust(deltaTime);
-            TickFootsteps(deltaTime);
+            TickFootsteps();
         }
 
         bool TryPaySprintCost(float deltaTime)
@@ -179,8 +187,6 @@ namespace Blocks.Movement
             float verticalVelocity = Character.VerticalVelocity;
             if (verticalVelocity <= 0f || verticalVelocity > apexThreshold) return;
 
-            // The character applies full gravity after abilities tick; adding back the difference
-            // leaves an effective gravity of (gravity * apexGravityMultiplier) near the peak.
             float counterGravity = Character.Gravity * (apexGravityMultiplier - 1f) * deltaTime;
             Character.SetVerticalVelocity(verticalVelocity + counterGravity);
         }
@@ -196,8 +202,6 @@ namespace Blocks.Movement
 
         bool CanJump()
         {
-            // Character.Jump silently no-ops while stunned or attack-locked; gating here instead
-            // lets the input buffer hold the press and fire it the moment the lock clears.
             if (Character.IsStunned || Character.IsAttackMovementLocked) return false;
             if (!Character.HasAtLeast(staminaStat, jumpCost)) return false;
 
@@ -208,6 +212,7 @@ namespace Blocks.Movement
         {
             if (!Character.IsGroundedOrInCoyote(coyoteTime)) return;
 
+            StopFootsteps();
             Character.Consume(staminaStat, jumpCost);
 
             Character.Jump(jumpHeight);
@@ -249,42 +254,65 @@ namespace Blocks.Movement
             m_Audio.Play(landClip, landVolume);
         }
 
-        void TickFootsteps(float deltaTime)
+        void TickFootsteps()
         {
-            float speed = Mathf.Abs(m_HorizontalSpeed);
-            if (!Character.IsGrounded || speed < 0.01f)
+            if (m_FootstepSource == null || footstepClip == null)
             {
-                // Start the next stride half-spent so the first step lands shortly after the legs
-                // start moving, instead of a full stride of silence every time the player sets off.
-                m_DistanceSinceFootstep = footstepStride * 0.5f;
+                StopFootsteps();
                 return;
             }
 
-            m_DistanceSinceFootstep += speed * deltaTime;
-            if (m_DistanceSinceFootstep < footstepStride) return;
+            bool shouldPlay = Character.IsGrounded && Mathf.Abs(m_HorizontalSpeed) > 0.01f;
 
-            m_DistanceSinceFootstep -= footstepStride;
-            PlayFootstep();
+            if (!shouldPlay)
+            {
+                StopFootsteps();
+                return;
+            }
+
+            m_FootstepSource.volume = Mathf.Clamp01(footstepVolume);
+
+            if (m_FootstepSource.clip != footstepClip)
+            {
+                m_FootstepSource.clip = footstepClip;
+            }
+
+            if (!m_FootstepSource.isPlaying)
+            {
+                m_FootstepSource.Play();
+            }
         }
 
-        void PlayFootstep()
+        void StopFootsteps()
         {
-            m_Audio.PlayRandom(footstepClips, footstepVolume);
+            if (m_FootstepSource != null && m_FootstepSource.isPlaying)
+            {
+                m_FootstepSource.Stop();
+            }
         }
 
         void SetUpAudio()
         {
             AudioHelper.WarmUp(jumpClip);
             AudioHelper.WarmUp(landClip);
-            AudioHelper.WarmUp(footstepClips);
+            AudioHelper.WarmUp(footstepClip);
 
-            bool hasClips = jumpClip != null || landClip != null ||
-                            (footstepClips != null && footstepClips.Length > 0);
+            bool hasClips = jumpClip != null || landClip != null || footstepClip != null;
 
             m_Audio = new AudioHelper(
                 this, audioSource, hasClips,
-                clipFieldHint: "'Footstep Clips', 'Jump Clip', 'Land Clip'",
+                clipFieldHint: "'Footstep Clip', 'Jump Clip', 'Land Clip'",
                 ownerLabel: Character.name, pitchVariation: pitchVariation);
+
+            GameObject footstepObj = new GameObject("FootstepLoopAudio");
+            footstepObj.transform.SetParent(transform, false);
+            m_FootstepSource = footstepObj.AddComponent<AudioSource>();
+            m_FootstepSource.playOnAwake = false;
+            m_FootstepSource.loop = true;
+            m_FootstepSource.spatialBlend = 0f;
+            m_FootstepSource.panStereo = 0f;
+            m_FootstepSource.clip = footstepClip;
+            m_FootstepSource.volume = Mathf.Clamp01(footstepVolume);
         }
 
         void WarnAboutCompetingAbilities()
@@ -315,7 +343,6 @@ namespace Blocks.Movement
             if (sprintCostPerSecond < 0f) sprintCostPerSecond = 0f;
             if (jumpCost < 0f) jumpCost = 0f;
             if (runDustInterval < 0.05f) runDustInterval = 0.05f;
-            if (footstepStride < 0.1f) footstepStride = 0.1f;
         }
     }
 }

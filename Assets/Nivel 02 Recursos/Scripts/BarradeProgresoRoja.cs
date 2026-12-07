@@ -69,6 +69,28 @@ public class BarradeProgresoRoja : MonoBehaviour
         }
     }
 
+    private void ReproducirAudio2DCentrado(AudioClip clip, float volumen, bool persistirEntreEscenas = false)
+    {
+        if (clip == null) return;
+
+        GameObject tempAudioObj = new GameObject("AudioDerrotaRepetir2D");
+        if (persistirEntreEscenas)
+        {
+            DontDestroyOnLoad(tempAudioObj);
+        }
+
+        AudioSource tempSource = tempAudioObj.AddComponent<AudioSource>();
+        tempSource.playOnAwake = false;
+        tempSource.loop = false;
+        tempSource.spatialBlend = 0f; // 2D puro, centrado en ambos oídos
+        tempSource.panStereo = 0f;    // Sin paneo lateral izquierdo/derecho
+        tempSource.volume = Mathf.Clamp01(volumen);
+        tempSource.clip = clip;
+        tempSource.Play();
+
+        Destroy(tempAudioObj, clip.length + 0.25f);
+    }
+
     public void RegistrarObjetoMaloRecogido()
     {
         if (objetosMalosRecogidos >= limiteObjetosMalos) return;
@@ -92,11 +114,7 @@ public class BarradeProgresoRoja : MonoBehaviour
             rutinaAudioDerrota = null;
         }
 
-        if (audioBotonRepetir != null)
-        {
-            Vector3 posicionAudio = Camera.main != null ? Camera.main.transform.position : transform.position;
-            AudioSource.PlayClipAtPoint(audioBotonRepetir, posicionAudio, volumenAudioBotonRepetir);
-        }
+        ReproducirAudio2DCentrado(audioBotonRepetir, volumenAudioBotonRepetir, persistirEntreEscenas: true);
 
         Time.timeScale = 1f;
 
@@ -142,8 +160,7 @@ public class BarradeProgresoRoja : MonoBehaviour
             yield return new WaitForSeconds(delayAudioDerrota);
         }
 
-        Vector3 posicionAudio = Camera.main != null ? Camera.main.transform.position : transform.position;
-        AudioSource.PlayClipAtPoint(audioDerrota, posicionAudio, volumenAudioDerrota);
+        ReproducirAudio2DCentrado(audioDerrota, volumenAudioDerrota, persistirEntreEscenas: false);
         rutinaAudioDerrota = null;
     }
 

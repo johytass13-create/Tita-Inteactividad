@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class BarradeProgresoVerde : MonoBehaviour
@@ -15,6 +16,9 @@ public class BarradeProgresoVerde : MonoBehaviour
 
     [Header("Banner de victoria (dentro de CanvasBanners)")]
     [SerializeField] private GameObject bannerVictoria;
+
+    [Header("Siguiente escena al pulsar BotonContinuar")]
+    [SerializeField] private string nombreEscenaSiguiente = "Cuestionario4";
 
     [Header("Audio de victoria con retraso configurable")]
     [SerializeField] private AudioClip audioVictoria;
@@ -59,6 +63,23 @@ public class BarradeProgresoVerde : MonoBehaviour
         }
     }
 
+    private void ReproducirAudio2DCentrado(AudioClip clip, float volumen)
+    {
+        if (clip == null) return;
+
+        GameObject tempAudioObj = new GameObject("AudioVictoria2D");
+        AudioSource tempSource = tempAudioObj.AddComponent<AudioSource>();
+        tempSource.playOnAwake = false;
+        tempSource.loop = false;
+        tempSource.spatialBlend = 0f; // 2D puro, centrado en ambos oídos
+        tempSource.panStereo = 0f;    // Sin paneo lateral izquierdo/derecho
+        tempSource.volume = Mathf.Clamp01(volumen);
+        tempSource.clip = clip;
+        tempSource.Play();
+
+        Destroy(tempAudioObj, clip.length + 0.25f);
+    }
+
     public void RegistrarObjetoBuenoRecogido()
     {
         if (objetosBuenosRecogidos >= metaObjetosBuenos) return;
@@ -72,6 +93,23 @@ public class BarradeProgresoVerde : MonoBehaviour
         {
             MostrarBannerVictoria();
         }
+    }
+
+    public void ContinuarACuestionario4()
+    {
+        if (rutinaAudioVictoria != null)
+        {
+            StopCoroutine(rutinaAudioVictoria);
+            rutinaAudioVictoria = null;
+        }
+
+        Time.timeScale = 1f;
+
+        string escenaDestino = string.IsNullOrWhiteSpace(nombreEscenaSiguiente)
+            ? "Cuestionario4"
+            : nombreEscenaSiguiente;
+
+        SceneManager.LoadScene(escenaDestino);
     }
 
     private void MostrarBannerVictoria()
@@ -109,8 +147,7 @@ public class BarradeProgresoVerde : MonoBehaviour
             yield return new WaitForSeconds(delayAudioVictoria);
         }
 
-        Vector3 posicionAudio = Camera.main != null ? Camera.main.transform.position : transform.position;
-        AudioSource.PlayClipAtPoint(audioVictoria, posicionAudio, volumenAudioVictoria);
+        ReproducirAudio2DCentrado(audioVictoria, volumenAudioVictoria);
         rutinaAudioVictoria = null;
     }
 
