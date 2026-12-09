@@ -14,6 +14,15 @@ public class Player : MonoBehaviour
     [Header("Audio de Botones")]
     public AudioSource botonAudioSource; // AudioSource dedicado para botones (volumen independiente)
 
+    [Header("Audio de Vuelo Curiquingue")]
+    public AudioSource vueloAudioSource; // Canal de audio dedicado opcional para el vuelo del Curiquingue
+    public AudioClip clipVueloCuriquingue;
+    [Range(0f, 5f)]
+    public float volumenClipVueloCuriquingue = 1f;
+    [Range(0.25f, 3f)]
+    public float pitchClipVueloCuriquingue = 1f;
+    public float duracionPausaElectrocutar = 0.6f;
+
     public AudioClip clipMensaje;         // Sonido al recoger un mensaje
     public AudioClip clipElectrocutar;    // Sonido al chocar con una nube
     public AudioClip clipBoton;           // Sonido genérico para botones
@@ -38,6 +47,9 @@ public class Player : MonoBehaviour
 
     private bool juegoIniciado = false;
     private bool estaMuerto = false;
+    private bool partidaTerminada = false;
+    private bool estaElectrocutado = false;
+    private Coroutine rutinaReanudarVuelo;
 
     void Start()
     {
@@ -48,6 +60,11 @@ public class Player : MonoBehaviour
         if (botonAudioSource == null)
         {
             botonAudioSource = audioSource;
+        }
+
+        if (vueloAudioSource == null)
+        {
+            vueloAudioSource = audioSource;
         }
 
         if (winPanel != null) winPanel.SetActive(false);
@@ -63,6 +80,7 @@ public class Player : MonoBehaviour
         {
             Time.timeScale = 1f;
             juegoIniciado = true;
+            IniciarLoopVueloCuriquingue();
         }
     }
 
@@ -77,16 +95,22 @@ public class Player : MonoBehaviour
             return; // Detiene el resto del Update si ya estamos muertos/en pausa
         }
 
-        if (!juegoIniciado || estaMuerto) return;
+        if (!juegoIniciado || estaMuerto || partidaTerminada) return;
 
         float directionY = Input.GetAxisRaw("Vertical");
         float directionX = Input.GetAxisRaw("Horizontal");
         playerDirection = new Vector2(directionX, directionY).normalized;
+
+        if (vueloAudioSource != null && vueloAudioSource != audioSource)
+        {
+            vueloAudioSource.volume = Mathf.Clamp(volumenClipVueloCuriquingue, 0f, 5f);
+            vueloAudioSource.pitch = Mathf.Clamp(pitchClipVueloCuriquingue, 0.25f, 3f);
+        }
     }
 
     void FixedUpdate()
     {
-        if (!juegoIniciado || estaMuerto) return;
+        if (!juegoIniciado || estaMuerto || partidaTerminada) return;
 
         float targetVelocityY = playerDirection.y * playerSpeed;
 
@@ -96,6 +120,84 @@ public class Player : MonoBehaviour
         }
 
         rb.linearVelocity = new Vector2(playerDirection.x * playerSpeed, playerDirection.y * playerSpeed);
+    }
+
+    private void IniciarLoopVueloCuriquingue()
+    {
+        if (partidaTerminada || estaMuerto || estaElectrocutado || clipVueloCuriquingue == null) return;
+
+        AudioSource fuenteVuelo = vueloAudioSource != null ? vueloAudioSource : audioSource;
+        if (fuenteVuelo == null) return;
+
+        // Si el mismo AudioSource también se usa para otros sonidos, creamos un canal hijo en loop para no pisarlos
+        if (fuenteVuelo == audioSource)
+        {
+            GameObject canalHijo = new GameObject("CanalVueloCuriquingue");
+            canalHijo.transform.SetParent(transform);
+            canalHijo.transform.localPosition = Vector3.zero;
+
+            vueloAudioSource = canalHijo.AddComponent<AudioSource>();
+            vueloAudioSource.playOnAwake = false;
+            vueloAudioSource.spatialBlend = 0f;
+            vueloAudioSource.panStereo = 0f;
+            fuenteVuelo = vueloAudioSource;
+        }
+
+        fuenteVuelo.clip = clipVueloCuriquingue;
+        fuenteVuelo.loop = true;
+        fuenteVuelo.volume = Mathf.Clamp(volumenClipVueloCuriquingue, 0f, 5f);
+        fuenteVuelo.pitch = Mathf.Clamp(pitchClipVueloCuriquingue, 0.25f, 3f);
+
+        if (!fuenteVuelo.isPlaying)
+        {
+            fuenteVuelo.Play();
+        }
+    }
+
+    private void PausarVueloPorElectrocutar()
+    {
+        estaElectrocutado = true;
+
+        if (rutinaReanudarVuelo != null)
+        {
+            StopCoroutine(rutinaReanudarVuelo);
+            rutinaReanudarVuelo = null;
+        }
+
+        if (vueloAudioSource != null && vueloAudioSource != audioSource)
+        {
+            vueloAudioSource.Stop();
+        }
+    }
+
+    private IEnumerator ReanudarVueloTrasElectrocutar()
+    {
+        yield return new WaitForSeconds(Mathf.Max(0.05f, duracionPausaElectrocutar));
+
+        estaElectrocutado = false;
+        rutinaReanudarVuelo = null;
+
+        if (!estaMuerto && !partidaTerminada && juegoIniciado)
+        {
+            IniciarLoopVueloCuriquingue();
+        }
+    }
+
+    private void DetenerLoopVueloCuriquingue()
+    {
+        estaElectrocutado = false;
+
+        if (rutinaReanudarVuelo != null)
+        {
+            StopCoroutine(rutinaReanudarVuelo);
+            rutinaReanudarVuelo = null;
+        }
+
+        if (vueloAudioSource != null)
+        {
+            vueloAudioSource.loop = false;
+            vueloAudioSource.Stop();
+        }
     }
 
     public void ReproducirSonidoBotonComenzar()
@@ -128,13 +230,14 @@ public class Player : MonoBehaviour
 
         Time.timeScale = 1f;
         juegoIniciado = true;
+        IniciarLoopVueloCuriquingue();
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!juegoIniciado || estaMuerto) return;
+        if (!juegoIniciado || estaMuerto || partidaTerminada) return;
 
-        // 1. Recoger 5 iconos de mensajes para ganar
+        // 1. Recoger iconos de mensajes para ganar
         if (collision.CompareTag("Mensaje"))
         {
             puntosMensajes++;
@@ -182,7 +285,13 @@ public class Player : MonoBehaviour
             {
                 estaMuerto = true;
                 rb.linearVelocity = Vector2.zero;
+                DetenerLoopVueloCuriquingue();
                 StartCoroutine(EsperarAnimacionMuerte());
+            }
+            else
+            {
+                PausarVueloPorElectrocutar();
+                rutinaReanudarVuelo = StartCoroutine(ReanudarVueloTrasElectrocutar());
             }
         }
     }
@@ -195,18 +304,23 @@ public class Player : MonoBehaviour
 
     void GanarJuego()
     {
+        partidaTerminada = true;
+        DetenerLoopVueloCuriquingue();
         if (winPanel != null) winPanel.SetActive(true);
         Time.timeScale = 0f; // Pausa el juego
     }
 
     void PerderJuego()
     {
+        partidaTerminada = true;
+        DetenerLoopVueloCuriquingue();
         if (restartPanel != null) restartPanel.SetActive(true);
         Time.timeScale = 0f; // Pausa el juego
     }
 
     public void ReiniciarNivel()
     {
+        DetenerLoopVueloCuriquingue();
         ReproducirSonidoBoton();
         StartCoroutine(EsperarYReiniciar());
     }
@@ -220,6 +334,7 @@ public class Player : MonoBehaviour
 
     public void IrMenuPrincipal()
     {
+        DetenerLoopVueloCuriquingue();
         ReproducirSonidoBoton();
         StartCoroutine(EsperarYCambiarMenu());
     }
@@ -243,6 +358,7 @@ public class Player : MonoBehaviour
 
     public void SiguienteNivel()
     {
+        DetenerLoopVueloCuriquingue();
         ReproducirSonidoBoton();
         StartCoroutine(EsperarYCambiarACuestionario3());
     }
@@ -252,5 +368,15 @@ public class Player : MonoBehaviour
         yield return new WaitForSecondsRealtime(0.15f);
         Time.timeScale = 1f;
         SceneManager.LoadScene("Cuestionario3");
+    }
+
+    private void OnDisable()
+    {
+        DetenerLoopVueloCuriquingue();
+    }
+
+    private void OnDestroy()
+    {
+        DetenerLoopVueloCuriquingue();
     }
 }

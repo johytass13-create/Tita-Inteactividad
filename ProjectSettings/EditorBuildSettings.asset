@@ -23,6 +23,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Cuestionario4.unity
     guid: 777eef548d96e46c3ad2b663a30e339e
+  - enabled: 1
+    path: Assets/Scenes/Nivel3Chuzalongo.unity
+    guid: 9d2d4874e1b2a4ff59b813d5cb103e67
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
