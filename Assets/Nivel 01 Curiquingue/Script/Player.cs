@@ -24,7 +24,11 @@ public class Player : MonoBehaviour
     public float duracionPausaElectrocutar = 0.6f;
 
     public AudioClip clipMensaje;         // Sonido al recoger un mensaje
+    [Range(0f, 5f)]
+    public float volumenClipMensaje = 1f;
     public AudioClip clipElectrocutar;    // Sonido al chocar con una nube
+    [Range(0f, 5f)]
+    public float volumenClipElectrocutar = 1f;
     public AudioClip clipBoton;           // Sonido genérico para botones
     [Range(0f, 5f)]
     public float volumenClipBoton = 1f;
@@ -50,6 +54,7 @@ public class Player : MonoBehaviour
     private bool partidaTerminada = false;
     private bool estaElectrocutado = false;
     private Coroutine rutinaReanudarVuelo;
+    private AudioSource sfxElectrocutarSource;
 
     void Start()
     {
@@ -193,11 +198,31 @@ public class Player : MonoBehaviour
             rutinaReanudarVuelo = null;
         }
 
-        if (vueloAudioSource != null)
+        if (vueloAudioSource != null && vueloAudioSource != sfxElectrocutarSource)
         {
             vueloAudioSource.loop = false;
             vueloAudioSource.Stop();
         }
+    }
+
+    private void ReproducirSonidoElectrocutar()
+    {
+        if (clipElectrocutar == null) return;
+
+        if (sfxElectrocutarSource == null)
+        {
+            GameObject canalElectrocutar = new GameObject("CanalElectrocutar");
+            canalElectrocutar.transform.SetParent(transform);
+            canalElectrocutar.transform.localPosition = Vector3.zero;
+
+            sfxElectrocutarSource = canalElectrocutar.AddComponent<AudioSource>();
+            sfxElectrocutarSource.playOnAwake = false;
+            sfxElectrocutarSource.loop = false;
+            sfxElectrocutarSource.spatialBlend = 0f;
+            sfxElectrocutarSource.panStereo = 0f;
+        }
+
+        sfxElectrocutarSource.PlayOneShot(clipElectrocutar, Mathf.Max(0f, volumenClipElectrocutar));
     }
 
     public void ReproducirSonidoBotonComenzar()
@@ -243,7 +268,7 @@ public class Player : MonoBehaviour
             puntosMensajes++;
             if (audioSource != null && clipMensaje != null)
             {
-                audioSource.PlayOneShot(clipMensaje);
+                audioSource.PlayOneShot(clipMensaje, Mathf.Max(0f, volumenClipMensaje));
             }
             Destroy(collision.gameObject); // Elimina el mensaje de la escena
 
@@ -254,7 +279,7 @@ public class Player : MonoBehaviour
         }
 
         // 2. Tocar las nubes azules para perder vidas
-        if (collision.CompareTag("Nube") || collision.CompareTag("Nube"))
+        if (collision.CompareTag("Nube"))
         {
             golpesNubes++;
             Destroy(collision.gameObject); // Elimina la nube tocada
@@ -269,10 +294,7 @@ public class Player : MonoBehaviour
                 }
             }
 
-            if (audioSource != null && clipElectrocutar != null)
-            {
-                audioSource.PlayOneShot(clipElectrocutar);
-            }
+            ReproducirSonidoElectrocutar();
 
             // Cada vez que toca una nube, se electrocute un instante
             if (anim != null)

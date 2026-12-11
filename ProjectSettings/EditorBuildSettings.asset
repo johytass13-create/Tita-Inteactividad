@@ -26,6 +26,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Nivel3Chuzalongo.unity
     guid: 9d2d4874e1b2a4ff59b813d5cb103e67
+  - enabled: 1
+    path: "Assets/Scenes/Cre\u0301ditos.unity"
+    guid: d70926a4a1d9e49fb84d4f156a7d5f63
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
