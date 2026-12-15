@@ -272,7 +272,7 @@ public class Player : MonoBehaviour
             }
             Destroy(collision.gameObject); // Elimina el mensaje de la escena
 
-            if (puntosMensajes >= 10)
+            if (puntosMensajes >= 11)
             {
                 GanarJuego();
             }

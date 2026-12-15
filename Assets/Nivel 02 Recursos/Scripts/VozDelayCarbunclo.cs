@@ -1,5 +1,7 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(AudioSource))]
 public class VozDelayCarbunco : MonoBehaviour
@@ -22,8 +24,22 @@ public class VozDelayCarbunco : MonoBehaviour
     [Tooltip("Si está activo, usa tiempo real (ignora Time.timeScale = 0 en pausas)")]
     public bool usarTiempoReal = false;
 
+    [Header("Botones de Control en Escena")]
+    [Tooltip("Nombre exacto del botón de pausa")]
+    public string nombreBotonPausa = "BotonPausa";
+
+    [Tooltip("Nombre exacto del botón de reanudar")]
+    public string nombreBotonReanudar = "BotonReanudar";
+
+    [Tooltip("Nombre exacto del primer botón de reinicio")]
+    public string nombreBotonReintentar = "BotonReintentar";
+
+    [Tooltip("Nombre exacto del segundo botón de reinicio")]
+    public string nombreBotonReiniciar = "BotonReiniciar";
+
     private AudioSource audioSource;
     private Coroutine rutinaDelay;
+    private bool pausadaPorBoton = false;
 
     private void Awake()
     {
@@ -32,6 +48,55 @@ public class VozDelayCarbunco : MonoBehaviour
         audioSource.loop = reproducirEnLoop;
         audioSource.volume = volumen;
         audioSource.clip = clipVozEnOff;
+
+        SceneManager.sceneLoaded -= OnEscenaCargada;
+        SceneManager.sceneLoaded += OnEscenaCargada;
+        ReconectarBotonesDeEscena();
+    }
+
+    private void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= OnEscenaCargada;
+    }
+
+    private void OnEscenaCargada(Scene escena, LoadSceneMode modo)
+    {
+        if (audioSource == null)
+        {
+            audioSource = GetComponent<AudioSource>();
+        }
+
+        pausadaPorBoton = false;
+        ReconectarBotonesDeEscena();
+    }
+
+    private void ReconectarBotonesDeEscena()
+    {
+        Button[] botones = FindObjectsByType<Button>(FindObjectsInactive.Include);
+
+        foreach (Button btn in botones)
+        {
+            if (btn == null) continue;
+
+            string nombreObj = btn.gameObject.name;
+
+            if (!string.IsNullOrWhiteSpace(nombreBotonPausa) && nombreObj == nombreBotonPausa)
+            {
+                btn.onClick.RemoveListener(BotonPausa);
+                btn.onClick.AddListener(BotonPausa);
+            }
+            else if (!string.IsNullOrWhiteSpace(nombreBotonReanudar) && nombreObj == nombreBotonReanudar)
+            {
+                btn.onClick.RemoveListener(BotonReanudar);
+                btn.onClick.AddListener(BotonReanudar);
+            }
+            else if ((!string.IsNullOrWhiteSpace(nombreBotonReintentar) && nombreObj == nombreBotonReintentar) ||
+                     (!string.IsNullOrWhiteSpace(nombreBotonReiniciar) && nombreObj == nombreBotonReiniciar))
+            {
+                btn.onClick.RemoveListener(ReiniciarEstadoVoz);
+                btn.onClick.AddListener(ReiniciarEstadoVoz);
+            }
+        }
     }
 
     private void Start()
@@ -68,9 +133,12 @@ public class VozDelayCarbunco : MonoBehaviour
             rutinaDelay = null;
         }
 
+        pausadaPorBoton = false;
+
         if (clipVozEnOff == null) return;
 
         audioSource.Stop();
+        audioSource.time = 0f;
         audioSource.clip = clipVozEnOff;
         audioSource.loop = reproducirEnLoop;
         audioSource.volume = volumen;
@@ -78,8 +146,40 @@ public class VozDelayCarbunco : MonoBehaviour
         rutinaDelay = StartCoroutine(RutinaEsperarYReproducir());
     }
 
+    // Se asigna a BotonPausa: frena la voz en el punto exacto donde estaba
+    public void BotonPausa()
+    {
+        pausadaPorBoton = true;
+
+        if (audioSource != null && audioSource.isPlaying)
+        {
+            audioSource.Pause();
+        }
+    }
+
+    // Se asigna a BotonReanudar: retoma la voz desde donde se quedó
+    public void BotonReanudar()
+    {
+        pausadaPorBoton = false;
+
+        if (audioSource != null && audioSource.clip != null)
+        {
+            audioSource.volume = volumen;
+            audioSource.UnPause();
+        }
+    }
+
+    // Limpia pausa y prepara el estado al pulsar BotonReintentar o BotonReiniciar
+    public void ReiniciarEstadoVoz()
+    {
+        pausadaPorBoton = false;
+        IniciarConDelay();
+    }
+
     public void DetenerVoz()
     {
+        pausadaPorBoton = false;
+
         if (rutinaDelay != null)
         {
             StopCoroutine(rutinaDelay);
@@ -89,23 +189,23 @@ public class VozDelayCarbunco : MonoBehaviour
         if (audioSource != null)
         {
             audioSource.Stop();
+            audioSource.time = 0f;
         }
     }
 
     private IEnumerator RutinaEsperarYReproducir()
     {
         float espera = Mathf.Clamp(delayInicioSegundos, 0f, 20f);
+        float transcurrido = 0f;
 
-        if (espera > 0f)
+        while (transcurrido < espera)
         {
-            if (usarTiempoReal)
+            if (!pausadaPorBoton)
             {
-                yield return new WaitForSecondsRealtime(espera);
+                transcurrido += usarTiempoReal ? Time.unscaledDeltaTime : Time.deltaTime;
             }
-            else
-            {
-                yield return new WaitForSeconds(espera);
-            }
+
+            yield return null;
         }
 
         if (audioSource != null && clipVozEnOff != null)
@@ -114,6 +214,11 @@ public class VozDelayCarbunco : MonoBehaviour
             audioSource.loop = reproducirEnLoop;
             audioSource.volume = volumen;
             audioSource.Play();
+
+            if (pausadaPorBoton)
+            {
+                audioSource.Pause();
+            }
         }
 
         rutinaDelay = null;

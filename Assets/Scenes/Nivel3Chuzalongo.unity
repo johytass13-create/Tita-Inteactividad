@@ -291,7 +291,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 311.6}
+  m_AnchoredPosition: {x: 0, y: 213}
   m_SizeDelta: {x: 513, y: 265}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &64281990
@@ -11406,11 +11406,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6979650397637699344, guid: f0dde04f89ab0406298c602110e628e7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -14.09
+      value: -14.3
       objectReference: {fileID: 0}
     - target: {fileID: 6979650397637699344, guid: f0dde04f89ab0406298c602110e628e7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -6.5
+      value: -6.44
       objectReference: {fileID: 0}
     - target: {fileID: 6979650397637699344, guid: f0dde04f89ab0406298c602110e628e7, type: 3}
       propertyPath: m_LocalPosition.z
@@ -11861,6 +11861,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 220166900}
+  - component: {fileID: 220166901}
   m_Layer: 0
   m_Name: PortalVictoria
   m_TagString: Untagged
@@ -11884,6 +11885,27 @@ Transform:
   - {fileID: 404948200}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &220166901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 220166899}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c43b985194524f22982ca5f9f22ae34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScriptVictoria3
+  bannerVictoria3: {fileID: 1924360483}
+  jugador: {fileID: 1460034163}
+  scriptsMovimientoJugador: []
+  detenerAudiosJugadorAlGanar: 1
+  temporizadorNivel3: {fileID: 0}
+  clipSonidoVictoria: {fileID: 0}
+  volumenVictoria: 1
+  audioSourceVictoria: {fileID: 0}
+  nombreEscenaCreditos: Creditos
 --- !u!1 &233070813
 GameObject:
   m_ObjectHideFlags: 0
@@ -12011,7 +12033,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -393.6}
+  m_AnchoredPosition: {x: 0, y: -256.59998}
   m_SizeDelta: {x: 514, y: 265}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &263493080
@@ -12892,7 +12914,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 404948202}
+      - m_Target: {fileID: 220166901}
         m_TargetAssemblyTypeName: ScriptVictoria3, Assembly-CSharp
         m_MethodName: AvanzarACreditos
         m_Mode: 1
@@ -13360,138 +13382,6 @@ Transform:
   - {fileID: 1262167140}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &672897880
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 672897881}
-  - component: {fileID: 672897884}
-  - component: {fileID: 672897883}
-  - component: {fileID: 672897882}
-  m_Layer: 5
-  m_Name: BotonOpciones
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!224 &672897881
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 672897880}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.77608675, y: 0.77608675, z: 0.77608675}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1453393427}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 74.652}
-  m_SizeDelta: {x: 514, y: 265}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &672897882
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 672897880}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
-  m_Navigation:
-    m_Mode: 3
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 672897883}
-  m_OnClick:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1453393428}
-        m_TargetAssemblyTypeName: UIPausaScript, Assembly-CSharp
-        m_MethodName: AlPulsarBotonOpciones
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!114 &672897883
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 672897880}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: -7550887648944704995, guid: 2adf57ad35733e34ea9c7851e9421863, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &672897884
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 672897880}
-  m_CullTransparentMesh: 1
 --- !u!1 &725026958
 GameObject:
   m_ObjectHideFlags: 0
@@ -13793,11 +13683,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 417758982}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 402.6542, y: 54.899353}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -281, y: -366}
   m_SizeDelta: {x: 513, y: 265}
-  m_Pivot: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &755753864
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14469,7 +14359,7 @@ Transform:
   m_GameObject: {fileID: 951891462}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -14.09, y: -6.5, z: -17.8}
+  m_LocalPosition: {x: -14.299999, y: -6.44, z: -17.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14589,6 +14479,10 @@ MonoBehaviour:
   volumen: 1.2
   reproducirEnLoop: 0
   usarTiempoReal: 0
+  nombreBotonPausa: BotonPausa
+  nombreBotonReanudar: BotonReanudar
+  nombreBotonReiniciar: BotonReiniciar
+  nombreBotonReintentar: BotonReintentar
 --- !u!1 &970391733
 GameObject:
   m_ObjectHideFlags: 0
@@ -33094,7 +32988,6 @@ RectTransform:
   - {fileID: 1126065869}
   - {fileID: 1792795117}
   - {fileID: 64281989}
-  - {fileID: 672897881}
   - {fileID: 1975688664}
   - {fileID: 263493079}
   m_Father: {fileID: 0}
@@ -33118,7 +33011,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIPausaScript
   nombreEscenaMenu: Menuinicial
   botonReanudar: {fileID: 64281988}
-  botonOpciones: {fileID: 672897880}
+  botonOpciones: {fileID: 0}
   botonReiniciar: {fileID: 1975688663}
   botonSalir: {fileID: 263493078}
   sonidoBotonPausa: {fileID: 8300000, guid: 54fd766a004aa8547a1e7d456e90e354, type: 3}
@@ -35890,7 +35783,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -158}
+  m_AnchoredPosition: {x: 0, y: -23.947983}
   m_SizeDelta: {x: 514, y: 265}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1975688665
@@ -36418,6 +36311,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TemporizadorDerrotaNivel3
   textoTemporizador: {fileID: 3960969}
+  bannerVictoria3: {fileID: 1924360483}
+  botonAvanzar: {fileID: 543023846}
+  bannerPasaste: {fileID: 560515424}
   bannerDerrota3: {fileID: 173095977}
   duracionSegundos: 90
   jugador: {fileID: 1460034163}
@@ -36734,7 +36630,7 @@ Transform:
   m_GameObject: {fileID: 2119353777}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -14.09, y: -6.5, z: -17.8}
+  m_LocalPosition: {x: -14.299999, y: -6.44, z: -17.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -45248,7 +45144,7 @@ MonoBehaviour:
   footstepClip: {fileID: 8300000, guid: a001b904bfbd645c1bf7057e7dc28c42, type: 3}
   footstepVolume: 1
   jumpClip: {fileID: 8300000, guid: ee0c41a8803a54d37a9dc03ed5d080da, type: 3}
-  jumpVolume: 0.6
+  jumpVolume: 0.35
   landClip: {fileID: 8300000, guid: 21e1cc6dfaf884659832afc978d08640, type: 3}
   landVolume: 0.5
   pitchVariation: 0.08

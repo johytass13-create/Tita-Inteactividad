@@ -27,7 +27,11 @@ public class GestorCuestionario : MonoBehaviour
     [Header("Efectos de Sonido (Audio)")]
     public AudioSource audioSource;        // Arrastra el AudioSource
     public AudioClip sonidoCorrecto;       // Audio de respuesta correcta
+    [Range(0f, 5f)]
+    public float volumenSonidoCorrecto = 1f;
     public AudioClip sonidoIncorrecto;     // Audio de respuesta incorrecta
+    [Range(0f, 5f)]
+    public float volumenSonidoIncorrecto = 1f;
     public AudioClip sonidoClickBotones;   // Audio al pulsar los botones indicados
 
     private int opcionSeleccionada = -1;   // -1 significa que no hay selección
@@ -100,7 +104,7 @@ public class GestorCuestionario : MonoBehaviour
             // Reproducimos el sonido de acierto
             if (audioSource != null && sonidoCorrecto != null)
             {
-                audioSource.PlayOneShot(sonidoCorrecto);
+                audioSource.PlayOneShot(sonidoCorrecto, Mathf.Max(0f, volumenSonidoCorrecto));
             }
 
             // 1. Desactivamos la pregunta 1 y los 3 botones de opciones
@@ -122,7 +126,7 @@ public class GestorCuestionario : MonoBehaviour
             // Reproducimos el sonido de error
             if (audioSource != null && sonidoIncorrecto != null)
             {
-                audioSource.PlayOneShot(sonidoIncorrecto);
+                audioSource.PlayOneShot(sonidoIncorrecto, Mathf.Max(0f, volumenSonidoIncorrecto));
             }
             
             // Mostramos el banner de error y el botón de repetir

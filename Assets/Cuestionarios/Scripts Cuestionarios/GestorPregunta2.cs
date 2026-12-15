@@ -27,7 +27,11 @@ public class GestorPregunta2 : MonoBehaviour
     [Header("Efectos de Sonido (Audio)")]
     public AudioSource audioSource;        // Arrastra el AudioSource
     public AudioClip sonidoCorrecto;       // Audio de respuesta correcta para P2
+    [Range(0f, 5f)]
+    public float volumenSonidoCorrecto = 1f;
     public AudioClip sonidoIncorrecto;     // Audio de respuesta incorrecta para P2
+    [Range(0f, 5f)]
+    public float volumenSonidoIncorrecto = 1f;
 
     private int opcionSeleccionada = -1;   // -1 significa que no hay selección
 
@@ -90,7 +94,7 @@ public class GestorPregunta2 : MonoBehaviour
             // Reproducimos el sonido de acierto
             if (audioSource != null && sonidoCorrecto != null)
             {
-                audioSource.PlayOneShot(sonidoCorrecto);
+                audioSource.PlayOneShot(sonidoCorrecto, Mathf.Max(0f, volumenSonidoCorrecto));
             }
 
             // 1. Ocultamos la Pregunta 2 y sus 3 botones de opciones
@@ -112,7 +116,7 @@ public class GestorPregunta2 : MonoBehaviour
             // Reproducimos el sonido de error
             if (audioSource != null && sonidoIncorrecto != null)
             {
-                audioSource.PlayOneShot(sonidoIncorrecto);
+                audioSource.PlayOneShot(sonidoIncorrecto, Mathf.Max(0f, volumenSonidoIncorrecto));
             }
             
             // Mostramos el banner de error y el botón repetir actualizados
@@ -169,4 +173,3 @@ public class GestorPregunta2 : MonoBehaviour
         Debug.Log("Activado UI 3 correctamente.");
     }
 }
-

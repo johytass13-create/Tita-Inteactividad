@@ -33,7 +33,7 @@ public class ScriptVictoria3 : MonoBehaviour
 
     [Header("Siguiente Escena")]
     [Tooltip("Nombre exacto de la escena de créditos")]
-    public string nombreEscenaCreditos = "Créditos";
+    public string nombreEscenaCreditos = "Creditos";
 
     private bool victoriaActivada = false;
 
@@ -67,7 +67,7 @@ public class ScriptVictoria3 : MonoBehaviour
     public void AvanzarACreditos()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(nombreEscenaCreditos);
+        SceneManager.LoadScene("Creditos");
     }
 
     private void OnTriggerEnter2D(Collider2D other)

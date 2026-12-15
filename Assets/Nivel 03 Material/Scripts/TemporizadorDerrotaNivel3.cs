@@ -7,6 +7,16 @@ public class TemporizadorDerrotaNivel3 : MonoBehaviour
     [Header("UI del Temporizador")]
     public TMP_Text textoTemporizador;
 
+    [Header("Banner de Victoria (Detiene el Temporizador)")]
+    [Tooltip("Arrastra aquí BannerVictoria3 desde la jerarquía")]
+    public GameObject bannerVictoria3;
+
+    [Tooltip("Arrastra aquí BotonAvanzar desde la jerarquía")]
+    public GameObject botonAvanzar;
+
+    [Tooltip("Arrastra aquí BannerPasaste desde la jerarquía")]
+    public GameObject bannerPasaste;
+
     [Header("Banner de Derrota")]
     [Tooltip("Arrastra aquí BannerDerrota3 desde la jerarquía")]
     public GameObject bannerDerrota3;
@@ -45,6 +55,26 @@ public class TemporizadorDerrotaNivel3 : MonoBehaviour
     private float tiempoRestante;
     private bool corriendo = false;
     private bool derrotaActivada = false;
+    private bool victoriaConseguida = false;
+
+    private bool HayVictoriaActiva()
+    {
+        if (victoriaConseguida) return true;
+
+        if (bannerVictoria3 != null && bannerVictoria3.activeInHierarchy) return true;
+        if (botonAvanzar != null && botonAvanzar.activeInHierarchy) return true;
+        if (bannerPasaste != null && bannerPasaste.activeInHierarchy) return true;
+
+        return false;
+    }
+
+    // Llamable desde ScriptVictoria3 o por evento si se desea detener explícitamente al ganar
+    public void DetenerTemporizadorPorVictoria()
+    {
+        victoriaConseguida = true;
+        corriendo = false;
+        ActualizarTexto();
+    }
 
     private void Awake()
     {
@@ -78,11 +108,19 @@ public class TemporizadorDerrotaNivel3 : MonoBehaviour
         tiempoRestante = Mathf.Max(0f, duracionSegundos);
         corriendo = true;
         derrotaActivada = false;
+        victoriaConseguida = false;
         ActualizarTexto();
     }
 
     private void Update()
     {
+        if (HayVictoriaActiva())
+        {
+            victoriaConseguida = true;
+            corriendo = false;
+            return;
+        }
+
         if (!corriendo) return;
 
         tiempoRestante -= Time.deltaTime;
@@ -114,7 +152,7 @@ public class TemporizadorDerrotaNivel3 : MonoBehaviour
 
     private void MostrarDerrota()
     {
-        if (derrotaActivada) return;
+        if (derrotaActivada || HayVictoriaActiva()) return;
         derrotaActivada = true;
 
         CongelarJugador();

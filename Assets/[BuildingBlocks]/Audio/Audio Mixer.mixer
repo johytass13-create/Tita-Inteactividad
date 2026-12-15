@@ -62,7 +62,9 @@ AudioMixerController:
   m_SuspendThreshold: -80
   m_EnableSuspend: 1
   m_UpdateMode: 0
-  m_ExposedParameters: []
+  m_ExposedParameters:
+  - guid: ba57f0657b0de435db2b9f8566ad8ae0
+    name: VolumenVozEnOff
   m_AudioMixerGroupViews:
   - guids:
     - 3ce893baf3320474492aa208b3092e0d

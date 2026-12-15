@@ -372,6 +372,53 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &310105604
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 310105606}
+  - component: {fileID: 310105605}
+  m_Layer: 0
+  m_Name: SceneManagerMenu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &310105605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 310105604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 920697b9382364ae28872de970996617, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneManagerMenu
+  nombreEscenaBotonNivel1: Cuestionario2
+  nombreEscenaBotonNivel2: Cuestionario3
+  nombreEscenaBotonNivel3: Cuestionario4
+--- !u!4 &310105606
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 310105604}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 419.6062, y: 318.7989, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &314274256
 GameObject:
   m_ObjectHideFlags: 0
@@ -457,6 +504,18 @@ MonoBehaviour:
       - m_Target: {fileID: 600279063}
         m_TargetAssemblyTypeName: MenuNiveles, Assembly-CSharp
         m_MethodName: ReproducirSonidoPopNivel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 310105605}
+        m_TargetAssemblyTypeName: SceneManagerMenu, Assembly-CSharp
+        m_MethodName: BotonNivel3
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -589,6 +648,18 @@ MonoBehaviour:
       - m_Target: {fileID: 600279063}
         m_TargetAssemblyTypeName: MenuNiveles, Assembly-CSharp
         m_MethodName: ReproducirSonidoPopNivel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 310105605}
+        m_TargetAssemblyTypeName: SceneManagerMenu, Assembly-CSharp
+        m_MethodName: BotonNivel2
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -842,7 +913,7 @@ MonoBehaviour:
   canvasMenuNiveles: {fileID: 627219571}
   audioSourceNiveles: {fileID: 600279062}
   sonidoPopNivel: {fileID: 8300000, guid: 54fd766a004aa8547a1e7d456e90e354, type: 3}
-  volumenPop: 1
+  volumenPop: 0.4
 --- !u!4 &600279064
 Transform:
   m_ObjectHideFlags: 0
@@ -1003,7 +1074,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 196.9999, y: -355.99997}
+  m_AnchoredPosition: {x: 196.9999, y: -354}
   m_SizeDelta: {x: 241.3981, y: 124.6988}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &653043492
@@ -1029,7 +1100,7 @@ MonoBehaviour:
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_PressedColor: {r: 1, g: 0.33490568, b: 0.33490568, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -1087,7 +1158,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.9811321, g: 0.763617, b: 0.763617, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1809,9 +1880,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1509635385}
-        m_TargetAssemblyTypeName: Menu, Assembly-CSharp
-        m_MethodName: ReproducirSonidoPop
+      - m_Target: {fileID: 310105605}
+        m_TargetAssemblyTypeName: SceneManagerMenu, Assembly-CSharp
+        m_MethodName: BotonJugar
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1891,9 +1962,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Menu
   canvasMenuPrincipal: {fileID: 1133025795}
   canvasMenuNiveles: {fileID: 627219571}
+  nombreBotonCreditos: "BotonCr\xE9ditos"
+  nombreEscenaCreditos: Creditos
   audioSourceBotones: {fileID: 1509635387}
   sonidoPopBoton: {fileID: 8300000, guid: 54fd766a004aa8547a1e7d456e90e354, type: 3}
-  volumenPop: 1
+  volumenPop: 0.4
 --- !u!4 &1509635386
 Transform:
   m_ObjectHideFlags: 0
@@ -2019,7 +2092,7 @@ GameObject:
   - component: {fileID: 1684536570}
   - component: {fileID: 1684536569}
   m_Layer: 5
-  m_Name: BotonOpciones
+  m_Name: "BotonCr\xE9ditos"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2034,14 +2107,14 @@ RectTransform:
   m_GameObject: {fileID: 1684536567}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.0143391, y: 1.0143391, z: 1.0143391}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1133025799}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -188, y: -355.99997}
+  m_AnchoredPosition: {x: -188, y: -354}
   m_SizeDelta: {x: 241.3981, y: 124.6988}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1684536569
@@ -2100,6 +2173,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1509635385}
+        m_TargetAssemblyTypeName: Menu, Assembly-CSharp
+        m_MethodName: AbrirCreditos
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1684536570
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2120,7 +2205,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: b72f9f393bc4e274b9e2e67ba288b004, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a4253f8a427224afbbb187d0fb1327dd, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2696,6 +2781,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 310105605}
+        m_TargetAssemblyTypeName: SceneManagerMenu, Assembly-CSharp
+        m_MethodName: BotonNivel1
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2091784316
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2745,3 +2842,4 @@ SceneRoots:
   - {fileID: 1509635386}
   - {fileID: 600279064}
   - {fileID: 258602244}
+  - {fileID: 310105606}

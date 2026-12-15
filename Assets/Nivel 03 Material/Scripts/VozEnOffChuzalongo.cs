@@ -1,5 +1,7 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(AudioSource))]
 public class VozDelayChuzalongo : MonoBehaviour
@@ -22,16 +24,79 @@ public class VozDelayChuzalongo : MonoBehaviour
     [Tooltip("Si está activo, usa tiempo real (ignora Time.timeScale = 0 en pausas)")]
     public bool usarTiempoReal = false;
 
+    [Header("Botones de Control en Escena")]
+    [Tooltip("Nombre exacto del botón de pausa")]
+    public string nombreBotonPausa = "BotonPausa";
+
+    [Tooltip("Nombre exacto del botón de reanudar")]
+    public string nombreBotonReanudar = "BotonReanudar";
+
+    [Tooltip("Nombre exacto del primer botón de reinicio")]
+    public string nombreBotonReiniciar = "BotonReiniciar";
+
+    [Tooltip("Nombre exacto del segundo botón de reinicio")]
+    public string nombreBotonReintentar = "BotonReintentar";
+
     private AudioSource audioSource;
     private Coroutine rutinaDelay;
+    private bool pausadaPorBoton = false;
 
     private void Awake()
     {
         audioSource = GetComponent<AudioSource>();
         audioSource.playOnAwake = false;
         audioSource.loop = reproducirEnLoop;
-        audioSource.volume = Mathf.Clamp(volumen, 0f, 10f);
+        audioSource.volume = Mathf.Clamp01(volumen);
         audioSource.clip = clipVozEnOff;
+
+        SceneManager.sceneLoaded -= OnEscenaCargada;
+        SceneManager.sceneLoaded += OnEscenaCargada;
+        ReconectarBotonesDeEscena();
+    }
+
+    private void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= OnEscenaCargada;
+    }
+
+    private void OnEscenaCargada(Scene escena, LoadSceneMode modo)
+    {
+        if (audioSource == null)
+        {
+            audioSource = GetComponent<AudioSource>();
+        }
+
+        pausadaPorBoton = false;
+        ReconectarBotonesDeEscena();
+    }
+
+    private void ReconectarBotonesDeEscena()
+    {
+        Button[] botones = FindObjectsByType<Button>(FindObjectsInactive.Include);
+
+        foreach (Button btn in botones)
+        {
+            if (btn == null) continue;
+
+            string nombreObj = btn.gameObject.name;
+
+            if (!string.IsNullOrWhiteSpace(nombreBotonPausa) && nombreObj == nombreBotonPausa)
+            {
+                btn.onClick.RemoveListener(BotonPausa);
+                btn.onClick.AddListener(BotonPausa);
+            }
+            else if (!string.IsNullOrWhiteSpace(nombreBotonReanudar) && nombreObj == nombreBotonReanudar)
+            {
+                btn.onClick.RemoveListener(BotonReanudar);
+                btn.onClick.AddListener(BotonReanudar);
+            }
+            else if ((!string.IsNullOrWhiteSpace(nombreBotonReiniciar) && nombreObj == nombreBotonReiniciar) ||
+                     (!string.IsNullOrWhiteSpace(nombreBotonReintentar) && nombreObj == nombreBotonReintentar))
+            {
+                btn.onClick.RemoveListener(ReiniciarEstadoVoz);
+                btn.onClick.AddListener(ReiniciarEstadoVoz);
+            }
+        }
     }
 
     private void Start()
@@ -52,7 +117,7 @@ public class VozDelayChuzalongo : MonoBehaviour
         if (audioSource != null)
         {
             audioSource.loop = reproducirEnLoop;
-            audioSource.volume = Mathf.Clamp(volumen, 0f, 10f);
+            audioSource.volume = Mathf.Clamp01(volumen);
             if (clipVozEnOff != null && !Application.isPlaying)
             {
                 audioSource.clip = clipVozEnOff;
@@ -68,18 +133,53 @@ public class VozDelayChuzalongo : MonoBehaviour
             rutinaDelay = null;
         }
 
+        pausadaPorBoton = false;
+
         if (clipVozEnOff == null) return;
 
         audioSource.Stop();
+        audioSource.time = 0f;
         audioSource.clip = clipVozEnOff;
         audioSource.loop = reproducirEnLoop;
-        audioSource.volume = Mathf.Clamp(volumen, 0f, 10f);
+        audioSource.volume = Mathf.Clamp01(volumen);
 
         rutinaDelay = StartCoroutine(RutinaEsperarYReproducir());
     }
 
+    // Se asigna a BotonPausa: frena el audio en el punto exacto donde se pausó
+    public void BotonPausa()
+    {
+        pausadaPorBoton = true;
+
+        if (audioSource != null && audioSource.isPlaying)
+        {
+            audioSource.Pause();
+        }
+    }
+
+    // Se asigna a BotonReanudar: continúa el audio desde donde se pausó
+    public void BotonReanudar()
+    {
+        pausadaPorBoton = false;
+
+        if (audioSource != null && audioSource.clip != null)
+        {
+            audioSource.volume = Mathf.Clamp01(volumen);
+            audioSource.UnPause();
+        }
+    }
+
+    // Limpia pausa y reinicia el ciclo al pulsar BotonReiniciar o BotonReintentar
+    public void ReiniciarEstadoVoz()
+    {
+        pausadaPorBoton = false;
+        IniciarConDelay();
+    }
+
     public void DetenerVoz()
     {
+        pausadaPorBoton = false;
+
         if (rutinaDelay != null)
         {
             StopCoroutine(rutinaDelay);
@@ -89,31 +189,36 @@ public class VozDelayChuzalongo : MonoBehaviour
         if (audioSource != null)
         {
             audioSource.Stop();
+            audioSource.time = 0f;
         }
     }
 
     private IEnumerator RutinaEsperarYReproducir()
     {
         float espera = Mathf.Clamp(delayInicioSegundos, 0f, 20f);
+        float transcurrido = 0f;
 
-        if (espera > 0f)
+        while (transcurrido < espera)
         {
-            if (usarTiempoReal)
+            if (!pausadaPorBoton)
             {
-                yield return new WaitForSecondsRealtime(espera);
+                transcurrido += usarTiempoReal ? Time.unscaledDeltaTime : Time.deltaTime;
             }
-            else
-            {
-                yield return new WaitForSeconds(espera);
-            }
+
+            yield return null;
         }
 
         if (audioSource != null && clipVozEnOff != null)
         {
             audioSource.clip = clipVozEnOff;
             audioSource.loop = reproducirEnLoop;
-            audioSource.volume = Mathf.Clamp(volumen, 0f, 10f);
+            audioSource.volume = Mathf.Clamp01(volumen);
             audioSource.Play();
+
+            if (pausadaPorBoton)
+            {
+                audioSource.Pause();
+            }
         }
 
         rutinaDelay = null;
