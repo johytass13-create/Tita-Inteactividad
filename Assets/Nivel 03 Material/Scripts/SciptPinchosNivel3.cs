@@ -5,27 +5,34 @@ using UnityEngine;
 public class ScriptPinchosNivel3 : MonoBehaviour
 {
     [Header("Reaparición sin perder progreso")]
-    [Tooltip("Arrastra aquí un Transform vacío en la escena (por ejemplo cerca de la entrada o último punto seguro). Si lo dejas vacío, usará la posición inicial del jugador.")]
+    // Arrastra aquí un Transform vacío en la escena (por ejemplo Punto_De_Reaparicion2). Si queda vacío, usa la posición inicial del jugador.
     public Transform puntoReaparicion;
 
-    [Tooltip("Tiempo total que dura el estado de golpe/muerte repitiendo Sofia_GetHit antes de reaparecer")]
+    // Tiempo total que dura el estado de golpe/muerte repitiendo Sofia_GetHit antes de reaparecer
     public float retrasoReaparicion = 4f;
 
-    [Tooltip("Segundos de protección tras reaparecer para no morir repetidamente")]
+    // Segundos de protección tras reaparecer para no morir repetidamente
     public float tiempoInvulnerabilidad = 1.0f;
+
+    [Header("Temporizador del Nivel 3")]
+    // Referencia opcional; si queda vacía se busca automáticamente en la escena
+    public TemporizadorDerrotaNivel3 temporizadorDerrota;
+
+    // Reinicia el temporizador a 5:00 cada vez que el jugador reaparece tras tocar los pinchos
+    public bool reiniciarTemporizadorAlReaparecer = true;
 
     [Header("Identificación del Jugador")]
     public string tagJugador = "Player";
 
     [Header("Animación y Audio al Tocar Pinchos")]
-    [Tooltip("Arrastra aquí el AnimationClip (ej. Sofia_GetHit) que seguirá corriendo hasta que reaparezca")]
+    // Arrastra aquí el AnimationClip (ej. Sofia_GetHit) que seguirá corriendo hasta que reaparezca
     public AnimationClip clipAnimacionMuerte;
 
     public AudioClip clipMuerte;
     [Range(0f, 5f)]
     public float volumenClipMuerte = 1f;
 
-    [Tooltip("Si está activo, silencia/detiene todos los AudioSource del jugador (como el sonido de correr) mientras dura la animación de golpe")]
+    // Si está activo, silencia/detiene todos los AudioSource del jugador mientras dura la animación de golpe
     public bool detenerAudiosJugadorAlMorir = true;
 
     private bool procesandoMuerte = false;
@@ -38,6 +45,14 @@ public class ScriptPinchosNivel3 : MonoBehaviour
         public AudioSource source;
         public bool muteOriginal;
         public bool loopOriginal;
+    }
+
+    private void Awake()
+    {
+        if (temporizadorDerrota == null)
+        {
+            temporizadorDerrota = FindAnyObjectByType<TemporizadorDerrotaNivel3>();
+        }
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -196,6 +211,20 @@ public class ScriptPinchosNivel3 : MonoBehaviour
             {
                 estado.source.mute = estado.muteOriginal;
                 estado.source.loop = estado.loopOriginal;
+            }
+        }
+
+        // Reinicia el temporizador de 5 minutos justo al reaparecer
+        if (reiniciarTemporizadorAlReaparecer)
+        {
+            if (temporizadorDerrota == null)
+            {
+                temporizadorDerrota = FindAnyObjectByType<TemporizadorDerrotaNivel3>();
+            }
+
+            if (temporizadorDerrota != null)
+            {
+                temporizadorDerrota.ReiniciarTemporizadorPorDerrotaORespawn();
             }
         }
 

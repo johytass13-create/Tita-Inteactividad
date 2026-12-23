@@ -7,16 +7,49 @@ using UnityEngine.UI;
 public class VozDelayCuriquingue : MonoBehaviour
 {
     [Header("Voz en Off Curiquingue")]
+    // Clip de audio de la voz en off del nivel
     public AudioClip clipVozEnOff;
 
+    // Tiempo de espera antes de iniciar tras pulsar Comenzar
     [Range(0f, 20f)]
     public float delaySegundos = 2f;
 
+    // Volumen base de la voz en off
     [Range(0f, 10f)]
     public float volumen = 1f;
 
     [Header("Escena Permitida")]
     public string nombreEscenaPermitida = "Nivel1Curiquingue";
+
+    [Header("Botón Toggle Volumen en Canvas / MenuPausa")]
+    // Nombre exacto del botón en jerarquía (en tu escena: BotonVozenOff)
+    public string nombreBotonVolumenVoz = "BotonVozenOff";
+
+    // Referencia opcional si quieres arrastrar BotonVozenOff directo desde el Inspector
+    public Button botonVolumenManual;
+
+    // Sprite cuando la voz en off está activa
+    public Sprite spriteVolumenActivo;
+
+    // Sprite cuando la voz en off está silenciada/pausada
+    public Sprite spriteVolumenMute;
+
+    // Mantiene el estado mute/activo incluso tras perder o reiniciar el nivel
+    public bool persistirEstadoEntreReinicios = true;
+
+    [Header("Sonido del Botón de Volumen")]
+    // Clip que suena cada vez que se pulsa BotonVozenOff (independiente de mute y reinicios)
+    public AudioClip clipSonidoBotonVolumen;
+
+    // Fuente dedicada opcional; si queda vacía se crea una interna persistente
+    public AudioSource fuenteSonidoBoton;
+
+    // Qué tan fuerte suena el clic del botón (0 = silencio, 1 = normal, hasta 2 para refuerzo)
+    [Range(0f, 2f)]
+    public float volumenSonidoBoton = 1f;
+
+    // Permite que el clic suene aunque el juego esté en pausa (Time.timeScale = 0)
+    public bool sonarEnPausa = true;
 
     [Header("Nombres Exactos de Botones en la Escena")]
     public string nombreBotonComenzar = "Comenzar";
@@ -29,6 +62,8 @@ public class VozDelayCuriquingue : MonoBehaviour
     public bool reproducirEnLoop = false;
     public bool usarTiempoReal = true;
 
+    // Estado persistente entre derrotas, reinicios y recargas de escena
+    private static bool vozSilenciadaGlobal = false;
     private static VozDelayCuriquingue instanciaActiva;
 
     private AudioSource audioSource;
@@ -36,6 +71,9 @@ public class VozDelayCuriquingue : MonoBehaviour
     private bool yaDisparado = false;
     private bool pausadaManualmente = false;
     private bool canceladaDefinitivamente = false;
+    private bool silenciadaLocal = false;
+
+    private bool EstaSilenciada => persistirEstadoEntreReinicios ? vozSilenciadaGlobal : silenciadaLocal;
 
     private bool EsEscenaPermitida()
     {
@@ -52,14 +90,37 @@ public class VozDelayCuriquingue : MonoBehaviour
                 instanciaActiva.clipVozEnOff = clipVozEnOff;
             }
 
+            if (instanciaActiva.spriteVolumenActivo == null && spriteVolumenActivo != null)
+            {
+                instanciaActiva.spriteVolumenActivo = spriteVolumenActivo;
+            }
+
+            if (instanciaActiva.spriteVolumenMute == null && spriteVolumenMute != null)
+            {
+                instanciaActiva.spriteVolumenMute = spriteVolumenMute;
+            }
+
+            if (instanciaActiva.clipSonidoBotonVolumen == null && clipSonidoBotonVolumen != null)
+            {
+                instanciaActiva.clipSonidoBotonVolumen = clipSonidoBotonVolumen;
+            }
+
             instanciaActiva.delaySegundos = delaySegundos;
             instanciaActiva.volumen = volumen;
             instanciaActiva.nombreEscenaPermitida = nombreEscenaPermitida;
+            instanciaActiva.nombreBotonVolumenVoz = nombreBotonVolumenVoz;
             instanciaActiva.nombreBotonApagarVoz = nombreBotonApagarVoz;
+            instanciaActiva.volumenSonidoBoton = volumenSonidoBoton;
+            instanciaActiva.sonarEnPausa = sonarEnPausa;
+            instanciaActiva.persistirEstadoEntreReinicios = persistirEstadoEntreReinicios;
             instanciaActiva.reproducirEnLoop = reproducirEnLoop;
             instanciaActiva.usarTiempoReal = usarTiempoReal;
+
             instanciaActiva.AsegurarAudioSource();
+            instanciaActiva.ConfigurarFuenteSonidoBoton();
             instanciaActiva.ResetearEstadoCompleto();
+            instanciaActiva.ReconectarBotonesDeEscena();
+            instanciaActiva.RefrescarSpriteBoton();
 
             Destroy(gameObject);
             return;
@@ -77,8 +138,10 @@ public class VozDelayCuriquingue : MonoBehaviour
         SceneManager.sceneLoaded += OnEscenaCargada;
 
         AsegurarAudioSource();
+        ConfigurarFuenteSonidoBoton();
         ResetearEstadoCompleto();
         ReconectarBotonesDeEscena();
+        RefrescarSpriteBoton();
     }
 
     private void OnDestroy()
@@ -92,6 +155,7 @@ public class VozDelayCuriquingue : MonoBehaviour
     private void OnEscenaCargada(Scene escena, LoadSceneMode modo)
     {
         AsegurarAudioSource();
+        ConfigurarFuenteSonidoBoton();
         ResetearEstadoCompleto();
 
         if (!EsEscenaPermitida())
@@ -101,6 +165,44 @@ public class VozDelayCuriquingue : MonoBehaviour
         }
 
         ReconectarBotonesDeEscena();
+        RefrescarSpriteBoton();
+    }
+
+    private void OnValidate()
+    {
+        delaySegundos = Mathf.Clamp(delaySegundos, 0f, 20f);
+        volumen = Mathf.Clamp(volumen, 0f, 10f);
+        volumenSonidoBoton = Mathf.Clamp(volumenSonidoBoton, 0f, 2f);
+
+        if (fuenteSonidoBoton != null)
+        {
+            fuenteSonidoBoton.ignoreListenerPause = sonarEnPausa;
+        }
+    }
+
+    private void ConfigurarFuenteSonidoBoton()
+    {
+        if (fuenteSonidoBoton == null)
+        {
+            GameObject goAudioBoton = GameObject.Find("AudioSource_BotonCuriquingue");
+            if (goAudioBoton == null)
+            {
+                goAudioBoton = new GameObject("AudioSource_BotonCuriquingue");
+                DontDestroyOnLoad(goAudioBoton);
+            }
+
+            fuenteSonidoBoton = goAudioBoton.GetComponent<AudioSource>();
+            if (fuenteSonidoBoton == null)
+            {
+                fuenteSonidoBoton = goAudioBoton.AddComponent<AudioSource>();
+            }
+        }
+
+        fuenteSonidoBoton.playOnAwake = false;
+        fuenteSonidoBoton.loop = false;
+        fuenteSonidoBoton.mute = false;
+        fuenteSonidoBoton.spatialBlend = 0f;
+        fuenteSonidoBoton.ignoreListenerPause = sonarEnPausa;
     }
 
     private void ReconectarBotonesDeEscena()
@@ -115,7 +217,12 @@ public class VozDelayCuriquingue : MonoBehaviour
 
             string nombreObj = btn.gameObject.name;
 
-            if (!string.IsNullOrWhiteSpace(nombreBotonComenzar) && nombreObj == nombreBotonComenzar)
+            if (!string.IsNullOrWhiteSpace(nombreBotonVolumenVoz) && nombreObj == nombreBotonVolumenVoz)
+            {
+                btn.onClick.RemoveListener(AlternarVolumenVoz);
+                btn.onClick.AddListener(AlternarVolumenVoz);
+            }
+            else if (!string.IsNullOrWhiteSpace(nombreBotonComenzar) && nombreObj == nombreBotonComenzar)
             {
                 btn.onClick.RemoveListener(IniciarVozConDelay);
                 btn.onClick.AddListener(IniciarVozConDelay);
@@ -142,6 +249,12 @@ public class VozDelayCuriquingue : MonoBehaviour
                 btn.onClick.AddListener(ApagarVozAlIrMenu);
             }
         }
+
+        if (botonVolumenManual != null)
+        {
+            botonVolumenManual.onClick.RemoveListener(AlternarVolumenVoz);
+            botonVolumenManual.onClick.AddListener(AlternarVolumenVoz);
+        }
     }
 
     private void AsegurarAudioSource()
@@ -160,7 +273,85 @@ public class VozDelayCuriquingue : MonoBehaviour
         audioSource.loop = reproducirEnLoop;
         audioSource.volume = Mathf.Clamp01(volumen);
         audioSource.spatialBlend = 0f;
-        audioSource.mute = false;
+        audioSource.mute = EstaSilenciada;
+    }
+
+    // Alterna entre B.Volumen y C.Volumen, reproduce el clic y pausa/reanuda la voz desde su posición
+    public void AlternarVolumenVoz()
+    {
+        ReproducirSonidoBotonVolumen();
+        EstablecerSilencioVoz(!EstaSilenciada);
+    }
+
+    public void ReproducirSonidoBotonVolumen()
+    {
+        if (clipSonidoBotonVolumen == null) return;
+
+        ConfigurarFuenteSonidoBoton();
+        fuenteSonidoBoton.mute = false;
+        fuenteSonidoBoton.ignoreListenerPause = sonarEnPausa;
+        fuenteSonidoBoton.PlayOneShot(clipSonidoBotonVolumen, volumenSonidoBoton);
+    }
+
+    public void EstablecerSilencioVoz(bool silenciar)
+    {
+        if (persistirEstadoEntreReinicios)
+        {
+            vozSilenciadaGlobal = silenciar;
+        }
+        else
+        {
+            silenciadaLocal = silenciar;
+        }
+
+        AplicarEstadoSilencioAudio(mantenerPosicion: true);
+        RefrescarSpriteBoton();
+    }
+
+    private void AplicarEstadoSilencioAudio(bool mantenerPosicion)
+    {
+        if (audioSource == null) return;
+
+        audioSource.volume = Mathf.Clamp01(volumen);
+
+        if (EstaSilenciada)
+        {
+            audioSource.mute = true;
+            if (mantenerPosicion && audioSource.isPlaying)
+            {
+                audioSource.Pause();
+            }
+        }
+        else
+        {
+            audioSource.mute = false;
+            if (mantenerPosicion && !pausadaManualmente && !canceladaDefinitivamente && audioSource.clip != null && audioSource.time > 0f && !audioSource.isPlaying)
+            {
+                audioSource.UnPause();
+            }
+        }
+    }
+
+    private void RefrescarSpriteBoton()
+    {
+        Sprite objetivo = EstaSilenciada ? spriteVolumenMute : spriteVolumenActivo;
+        if (objetivo == null) return;
+
+        if (botonVolumenManual != null && botonVolumenManual.targetGraphic is Image imgManual)
+        {
+            imgManual.sprite = objetivo;
+        }
+
+        if (string.IsNullOrWhiteSpace(nombreBotonVolumenVoz)) return;
+
+        Button[] botones = FindObjectsByType<Button>(FindObjectsInactive.Include);
+        foreach (Button btn in botones)
+        {
+            if (btn != null && btn.gameObject.name == nombreBotonVolumenVoz && btn.targetGraphic is Image img)
+            {
+                img.sprite = objetivo;
+            }
+        }
     }
 
     public void IniciarVozConDelay()
@@ -181,6 +372,7 @@ public class VozDelayCuriquingue : MonoBehaviour
         audioSource.clip = clipVozEnOff;
         audioSource.loop = reproducirEnLoop;
         audioSource.volume = Mathf.Clamp01(volumen);
+        audioSource.mute = EstaSilenciada;
         audioSource.time = 0f;
 
         if (rutinaEspera != null)
@@ -189,6 +381,7 @@ public class VozDelayCuriquingue : MonoBehaviour
             rutinaEspera = null;
         }
 
+        RefrescarSpriteBoton();
         rutinaEspera = StartCoroutine(EsperarYReproducir());
     }
 
@@ -217,8 +410,9 @@ public class VozDelayCuriquingue : MonoBehaviour
         pausadaManualmente = false;
         audioSource.volume = Mathf.Clamp01(volumen);
 
-        if (audioSource.clip != null)
+        if (audioSource.clip != null && !EstaSilenciada)
         {
+            audioSource.mute = false;
             audioSource.UnPause();
         }
     }
@@ -270,6 +464,7 @@ public class VozDelayCuriquingue : MonoBehaviour
 
         AsegurarAudioSource();
         ResetearEstadoCompleto();
+        RefrescarSpriteBoton();
     }
 
     public void ReiniciarEstadoParaNuevaPartida()
@@ -278,6 +473,7 @@ public class VozDelayCuriquingue : MonoBehaviour
 
         AsegurarAudioSource();
         ResetearEstadoCompleto();
+        RefrescarSpriteBoton();
     }
 
     private void ResetearEstadoCompleto()
@@ -298,6 +494,7 @@ public class VozDelayCuriquingue : MonoBehaviour
             audioSource.time = 0f;
             audioSource.loop = reproducirEnLoop;
             audioSource.volume = Mathf.Clamp01(volumen);
+            audioSource.mute = EstaSilenciada;
         }
     }
 
@@ -321,7 +518,7 @@ public class VozDelayCuriquingue : MonoBehaviour
                 yield break;
             }
 
-            if (!pausadaManualmente)
+            if (!pausadaManualmente && !EstaSilenciada)
             {
                 transcurrido += usarTiempoReal ? Time.unscaledDeltaTime : Time.deltaTime;
             }
@@ -343,10 +540,11 @@ public class VozDelayCuriquingue : MonoBehaviour
             audioSource.clip = clipVozEnOff;
             audioSource.loop = reproducirEnLoop;
             audioSource.volume = Mathf.Clamp01(volumen);
+            audioSource.mute = EstaSilenciada;
             audioSource.time = 0f;
             audioSource.Play();
 
-            if (pausadaManualmente)
+            if (pausadaManualmente || EstaSilenciada)
             {
                 audioSource.Pause();
             }

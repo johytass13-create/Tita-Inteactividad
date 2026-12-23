@@ -7,39 +7,68 @@ using UnityEngine.UI;
 public class VozDelayCarbunco : MonoBehaviour
 {
     [Header("Voz en Off del Nivel")]
-    [Tooltip("Arrastra aquí el clip de audio de la voz en off")]
+    // Clip de audio de la voz en off para este nivel
     public AudioClip clipVozEnOff;
 
-    [Tooltip("Tiempo de espera en segundos (de 0 a 20) antes de que empiece a reproducirse el audio")]
+    // Tiempo de espera en segundos antes de iniciar el audio
     [Range(0f, 20f)]
     public float delayInicioSegundos = 2f;
 
-    [Tooltip("Volumen de la voz en off")]
+    // Volumen base de la voz en off
     [Range(0f, 1f)]
     public float volumen = 1f;
 
-    [Tooltip("Actívalo si quieres que la voz en off se repita en bucle durante el nivel; déjalo desactivado si solo debe sonar una vez")]
+    // Repetir en bucle durante el nivel si está activo
     public bool reproducirEnLoop = false;
 
-    [Tooltip("Si está activo, usa tiempo real (ignora Time.timeScale = 0 en pausas)")]
+    // Usar tiempo real para ignorar Time.timeScale = 0 en pausas
     public bool usarTiempoReal = false;
 
+    [Header("Botón Toggle Volumen en CanvasPausa")]
+    // Nombre exacto del botón dentro de CanvasPausa
+    public string nombreBotonVolumen = "BotonVolumenVoz";
+
+    // Referencia opcional si quieres arrastrar el botón directo desde el Inspector
+    public Button botonVolumenManual;
+
+    // Sprite cuando la voz en off está activa
+    public Sprite spriteVolumenActivo;
+
+    // Sprite cuando la voz en off está silenciada/pausada
+    public Sprite spriteVolumenMute;
+
+    // Mantiene el estado mute/activo incluso tras perder o reiniciar el nivel
+    public bool persistirEstadoEntreReinicios = true;
+
+    [Header("Sonido del Botón de Volumen")]
+    // Clip que suena cada vez que se pulsa el botón (independiente de mute y reinicios)
+    public AudioClip clipSonidoBotonVolumen;
+
+    // Fuente dedicada opcional; si queda vacía se crea una interna persistente
+    public AudioSource fuenteSonidoBoton;
+
+    // Qué tan fuerte suena el clic del botón (0 = silencio, 1 = normal, >1 si necesitas refuerzo)
+    [Range(0f, 2f)]
+    public float volumenSonidoBoton = 1f;
+
+    // Permite que el clic suene incluso si el juego está en pausa (Time.timeScale = 0)
+    public bool sonarEnPausa = true;
+
     [Header("Botones de Control en Escena")]
-    [Tooltip("Nombre exacto del botón de pausa")]
     public string nombreBotonPausa = "BotonPausa";
-
-    [Tooltip("Nombre exacto del botón de reanudar")]
     public string nombreBotonReanudar = "BotonReanudar";
-
-    [Tooltip("Nombre exacto del primer botón de reinicio")]
     public string nombreBotonReintentar = "BotonReintentar";
-
-    [Tooltip("Nombre exacto del segundo botón de reinicio")]
     public string nombreBotonReiniciar = "BotonReiniciar";
+
+    // Estado persistente entre cargas de escena y reinicios del nivel
+    private static bool vozSilenciadaGlobal = false;
 
     private AudioSource audioSource;
     private Coroutine rutinaDelay;
-    private bool pausadaPorBoton = false;
+    private bool pausadaPorMenuPausa = false;
+    private bool silenciadaLocal = false;
+
+    private bool EstaSilenciada => persistirEstadoEntreReinicios ? vozSilenciadaGlobal : silenciadaLocal;
 
     private void Awake()
     {
@@ -49,9 +78,14 @@ public class VozDelayCarbunco : MonoBehaviour
         audioSource.volume = volumen;
         audioSource.clip = clipVozEnOff;
 
+        ConfigurarFuenteSonidoBoton();
+
         SceneManager.sceneLoaded -= OnEscenaCargada;
         SceneManager.sceneLoaded += OnEscenaCargada;
+
+        AplicarEstadoSilencioAudio(mantenerPosicion: false);
         ReconectarBotonesDeEscena();
+        RefrescarSpriteBoton();
     }
 
     private void OnDestroy()
@@ -66,8 +100,37 @@ public class VozDelayCarbunco : MonoBehaviour
             audioSource = GetComponent<AudioSource>();
         }
 
-        pausadaPorBoton = false;
+        ConfigurarFuenteSonidoBoton();
+
+        // Al reiniciar el nivel se limpia la pausa del menú, pero se conserva el estado de mute si está activo
+        pausadaPorMenuPausa = false;
         ReconectarBotonesDeEscena();
+        AplicarEstadoSilencioAudio(mantenerPosicion: false);
+        RefrescarSpriteBoton();
+    }
+
+    private void ConfigurarFuenteSonidoBoton()
+    {
+        if (fuenteSonidoBoton == null)
+        {
+            GameObject goAudioBoton = GameObject.Find("AudioSource_BotonVolumenVoz");
+            if (goAudioBoton == null)
+            {
+                goAudioBoton = new GameObject("AudioSource_BotonVolumenVoz");
+                DontDestroyOnLoad(goAudioBoton);
+            }
+
+            fuenteSonidoBoton = goAudioBoton.GetComponent<AudioSource>();
+            if (fuenteSonidoBoton == null)
+            {
+                fuenteSonidoBoton = goAudioBoton.AddComponent<AudioSource>();
+            }
+        }
+
+        fuenteSonidoBoton.playOnAwake = false;
+        fuenteSonidoBoton.loop = false;
+        fuenteSonidoBoton.mute = false;
+        fuenteSonidoBoton.ignoreListenerPause = sonarEnPausa;
     }
 
     private void ReconectarBotonesDeEscena()
@@ -80,7 +143,12 @@ public class VozDelayCarbunco : MonoBehaviour
 
             string nombreObj = btn.gameObject.name;
 
-            if (!string.IsNullOrWhiteSpace(nombreBotonPausa) && nombreObj == nombreBotonPausa)
+            if (!string.IsNullOrWhiteSpace(nombreBotonVolumen) && nombreObj == nombreBotonVolumen)
+            {
+                btn.onClick.RemoveListener(AlternarVolumenVoz);
+                btn.onClick.AddListener(AlternarVolumenVoz);
+            }
+            else if (!string.IsNullOrWhiteSpace(nombreBotonPausa) && nombreObj == nombreBotonPausa)
             {
                 btn.onClick.RemoveListener(BotonPausa);
                 btn.onClick.AddListener(BotonPausa);
@@ -97,6 +165,12 @@ public class VozDelayCarbunco : MonoBehaviour
                 btn.onClick.AddListener(ReiniciarEstadoVoz);
             }
         }
+
+        if (botonVolumenManual != null)
+        {
+            botonVolumenManual.onClick.RemoveListener(AlternarVolumenVoz);
+            botonVolumenManual.onClick.AddListener(AlternarVolumenVoz);
+        }
     }
 
     private void Start()
@@ -108,6 +182,7 @@ public class VozDelayCarbunco : MonoBehaviour
     {
         delayInicioSegundos = Mathf.Clamp(delayInicioSegundos, 0f, 20f);
         volumen = Mathf.Clamp01(volumen);
+        volumenSonidoBoton = Mathf.Clamp(volumenSonidoBoton, 0f, 2f);
 
         if (audioSource == null)
         {
@@ -123,6 +198,89 @@ public class VozDelayCarbunco : MonoBehaviour
                 audioSource.clip = clipVozEnOff;
             }
         }
+
+        if (fuenteSonidoBoton != null)
+        {
+            fuenteSonidoBoton.ignoreListenerPause = sonarEnPausa;
+        }
+    }
+
+    // Alterna entre B.Volumen (activa) y C.Volumen (silenciada/pausada) y reproduce el sonido del botón
+    public void AlternarVolumenVoz()
+    {
+        ReproducirSonidoBotonVolumen();
+        EstablecerSilencioVoz(!EstaSilenciada);
+    }
+
+    public void ReproducirSonidoBotonVolumen()
+    {
+        if (clipSonidoBotonVolumen == null) return;
+
+        ConfigurarFuenteSonidoBoton();
+        fuenteSonidoBoton.mute = false;
+        fuenteSonidoBoton.ignoreListenerPause = sonarEnPausa;
+        fuenteSonidoBoton.PlayOneShot(clipSonidoBotonVolumen, volumenSonidoBoton);
+    }
+
+    public void EstablecerSilencioVoz(bool silenciar)
+    {
+        if (persistirEstadoEntreReinicios)
+        {
+            vozSilenciadaGlobal = silenciar;
+        }
+        else
+        {
+            silenciadaLocal = silenciar;
+        }
+
+        AplicarEstadoSilencioAudio(mantenerPosicion: true);
+        RefrescarSpriteBoton();
+    }
+
+    private void AplicarEstadoSilencioAudio(bool mantenerPosicion)
+    {
+        if (audioSource == null) return;
+
+        audioSource.volume = volumen;
+
+        if (EstaSilenciada)
+        {
+            audioSource.mute = true;
+            if (mantenerPosicion && audioSource.isPlaying)
+            {
+                audioSource.Pause();
+            }
+        }
+        else
+        {
+            audioSource.mute = false;
+            if (mantenerPosicion && !pausadaPorMenuPausa && audioSource.clip != null && audioSource.time > 0f && !audioSource.isPlaying)
+            {
+                audioSource.UnPause();
+            }
+        }
+    }
+
+    private void RefrescarSpriteBoton()
+    {
+        Sprite objetivo = EstaSilenciada ? spriteVolumenMute : spriteVolumenActivo;
+        if (objetivo == null) return;
+
+        if (botonVolumenManual != null && botonVolumenManual.targetGraphic is Image imgManual)
+        {
+            imgManual.sprite = objetivo;
+        }
+
+        if (string.IsNullOrWhiteSpace(nombreBotonVolumen)) return;
+
+        Button[] botones = FindObjectsByType<Button>(FindObjectsInactive.Include);
+        foreach (Button btn in botones)
+        {
+            if (btn != null && btn.gameObject.name == nombreBotonVolumen && btn.targetGraphic is Image img)
+            {
+                img.sprite = objetivo;
+            }
+        }
     }
 
     public void IniciarConDelay()
@@ -133,23 +291,29 @@ public class VozDelayCarbunco : MonoBehaviour
             rutinaDelay = null;
         }
 
-        pausadaPorBoton = false;
+        pausadaPorMenuPausa = false;
 
-        if (clipVozEnOff == null) return;
+        if (clipVozEnOff == null)
+        {
+            RefrescarSpriteBoton();
+            return;
+        }
 
         audioSource.Stop();
         audioSource.time = 0f;
         audioSource.clip = clipVozEnOff;
         audioSource.loop = reproducirEnLoop;
         audioSource.volume = volumen;
+        audioSource.mute = EstaSilenciada;
 
+        RefrescarSpriteBoton();
         rutinaDelay = StartCoroutine(RutinaEsperarYReproducir());
     }
 
     // Se asigna a BotonPausa: frena la voz en el punto exacto donde estaba
     public void BotonPausa()
     {
-        pausadaPorBoton = true;
+        pausadaPorMenuPausa = true;
 
         if (audioSource != null && audioSource.isPlaying)
         {
@@ -157,28 +321,29 @@ public class VozDelayCarbunco : MonoBehaviour
         }
     }
 
-    // Se asigna a BotonReanudar: retoma la voz desde donde se quedó
+    // Se asigna a BotonReanudar: retoma la voz solo si no está silenciada por C.Volumen
     public void BotonReanudar()
     {
-        pausadaPorBoton = false;
+        pausadaPorMenuPausa = false;
 
-        if (audioSource != null && audioSource.clip != null)
+        if (audioSource != null && audioSource.clip != null && !EstaSilenciada)
         {
+            audioSource.mute = false;
             audioSource.volume = volumen;
             audioSource.UnPause();
         }
     }
 
-    // Limpia pausa y prepara el estado al pulsar BotonReintentar o BotonReiniciar
+    // Limpia pausa del menú pero conserva el estado silenciado si el usuario activó C.Volumen
     public void ReiniciarEstadoVoz()
     {
-        pausadaPorBoton = false;
+        pausadaPorMenuPausa = false;
         IniciarConDelay();
     }
 
     public void DetenerVoz()
     {
-        pausadaPorBoton = false;
+        pausadaPorMenuPausa = false;
 
         if (rutinaDelay != null)
         {
@@ -200,7 +365,7 @@ public class VozDelayCarbunco : MonoBehaviour
 
         while (transcurrido < espera)
         {
-            if (!pausadaPorBoton)
+            if (!pausadaPorMenuPausa && !EstaSilenciada)
             {
                 transcurrido += usarTiempoReal ? Time.unscaledDeltaTime : Time.deltaTime;
             }
@@ -213,9 +378,10 @@ public class VozDelayCarbunco : MonoBehaviour
             audioSource.clip = clipVozEnOff;
             audioSource.loop = reproducirEnLoop;
             audioSource.volume = volumen;
+            audioSource.mute = EstaSilenciada;
             audioSource.Play();
 
-            if (pausadaPorBoton)
+            if (pausadaPorMenuPausa || EstaSilenciada)
             {
                 audioSource.Pause();
             }

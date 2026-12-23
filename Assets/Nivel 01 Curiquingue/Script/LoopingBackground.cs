@@ -4,13 +4,13 @@ using UnityEngine;
 
 public class LoopingBackground : MonoBehaviour
 {
-    [Header("Configuración de Movimiento")]
+    [Header("Configuraciï¿½n de Movimiento")]
     public float backgroundSpeed = 0.1f;
     public Renderer backgroundRenderer;
 
     void Start()
     {
-        // Si no asignaste el Renderer en el Inspector, lo busca automáticamente en este objeto
+        // Si no asignaste el Renderer en el Inspector, lo busca automï¿½ticamente en este objeto
         if (backgroundRenderer == null)
         {
             backgroundRenderer = GetComponent<Renderer>();

@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Blocks.Extras;
 
 public class TemporizadorDerrotaNivel3 : MonoBehaviour
 {
@@ -8,54 +9,60 @@ public class TemporizadorDerrotaNivel3 : MonoBehaviour
     public TMP_Text textoTemporizador;
 
     [Header("Banner de Victoria (Detiene el Temporizador)")]
-    [Tooltip("Arrastra aquí BannerVictoria3 desde la jerarquía")]
     public GameObject bannerVictoria3;
-
-    [Tooltip("Arrastra aquí BotonAvanzar desde la jerarquía")]
     public GameObject botonAvanzar;
-
-    [Tooltip("Arrastra aquí BannerPasaste desde la jerarquía")]
     public GameObject bannerPasaste;
 
     [Header("Banner de Derrota")]
-    [Tooltip("Arrastra aquí BannerDerrota3 desde la jerarquía")]
     public GameObject bannerDerrota3;
 
     [Header("Duración")]
-    [Tooltip("Duración inicial en segundos (90 segundos = 1 : 30)")]
-    public float duracionSegundos = 90f;
+    // 300 segundos = 5:00
+    public float duracionSegundos = 300f;
+
+    [Header("Reinicio en Derrota y Respawn Point")]
+    public string tagRespawnPoint = "RespawnPoint";
+    public float cooldownReinicioCheckpoint = 0.5f;
+
+    [Header("Detección por Nombre: EliminationZone")]
+    public string nombreEscenaValida = "Nivel3Chuzalongo";
+    public string nombreEliminationZone = "EliminationZone";
+    public string tagJugador = "Player";
+    public float cooldownReinicioEliminationZone = 1.0f;
+
+    // Déjalo desactivado si EliminationZone ya controla el congelamiento + 4s + reinicio
+    public bool reiniciarAlTocarEliminationZone = false;
 
     [Header("Congelar Jugador al Terminar")]
-    [Tooltip("Arrastra aquí el objeto Player de la jerarquía")]
     public GameObject jugador;
-
-    [Tooltip("Opcional: arrastra aquí un Transform como Punto_De_Reaparicion2")]
     public Transform puntoReaparicion;
-
-    [Tooltip("Opcional: arrastra aquí otros scripts extra del jugador que quieras desactivar al perder")]
     public MonoBehaviour[] scriptsMovimientoJugador;
-
-    [Tooltip("Si está activo, detiene y silencia todos los AudioSource del jugador (incluyendo pasos y salto) al perder")]
     public bool detenerAudiosJugadorAlPerder = true;
 
     [Header("Sonido de Derrota")]
-    [Tooltip("Arrastra aquí el clip de audio que sonará al aparecer BannerDerrota3")]
     public AudioClip clipSonidoDerrota;
-
     [Range(0f, 1f)]
     public float volumenDerrota = 1f;
-
-    [Tooltip("Opcional: si lo dejas vacío, se usará o creará un AudioSource en este objeto")]
     public AudioSource audioSourceDerrota;
 
     [Header("Navegación")]
-    [Tooltip("Nombre exacto de la escena del menú inicial")]
     public string nombreEscenaMenu = "Menuinicial";
 
     private float tiempoRestante;
+    private float ultimoReinicioCheckpoint = -999f;
+    private float ultimoReinicioEliminationZone = -999f;
     private bool corriendo = false;
+    private bool congeladoPorEliminationZone = false;
     private bool derrotaActivada = false;
     private bool victoriaConseguida = false;
+    private Collider2D colliderEliminationZone;
+    private Collider2D[] collidersJugador;
+
+    private bool EsEscenaValida()
+    {
+        if (string.IsNullOrWhiteSpace(nombreEscenaValida)) return true;
+        return SceneManager.GetActiveScene().name == nombreEscenaValida;
+    }
 
     private bool HayVictoriaActiva()
     {
@@ -68,12 +75,124 @@ public class TemporizadorDerrotaNivel3 : MonoBehaviour
         return false;
     }
 
-    // Llamable desde ScriptVictoria3 o por evento si se desea detener explícitamente al ganar
     public void DetenerTemporizadorPorVictoria()
     {
         victoriaConseguida = true;
         corriendo = false;
+        congeladoPorEliminationZone = false;
         ActualizarTexto();
+    }
+
+    // 1) Congela el temporizador en el segundo exacto donde el jugador toca EliminationZone
+    private void ManejarPersonajeEliminadoEnZona(string nombreEscena)
+    {
+        if (!EsEscenaValida() || nombreEscena != SceneManager.GetActiveScene().name) return;
+        CongelarTemporizadorPorEliminationZone();
+    }
+
+    public void CongelarTemporizadorPorEliminationZone()
+    {
+        if (HayVictoriaActiva()) return;
+        congeladoPorEliminationZone = true;
+        corriendo = false;
+        ActualizarTexto();
+    }
+
+    // 2) Tras los 4 segundos de EliminationZone, vuelve a 5:00 y reanuda el conteo
+    private void ManejarReinicioSolicitadoEnZona(string nombreEscena)
+    {
+        if (!EsEscenaValida() || nombreEscena != SceneManager.GetActiveScene().name) return;
+        ReiniciarYReanudarTemporizadorTrasEspera();
+    }
+
+    public void ReiniciarYReanudarTemporizadorTrasEspera()
+    {
+        if (HayVictoriaActiva()) return;
+
+        congeladoPorEliminationZone = false;
+        derrotaActivada = false;
+        tiempoRestante = Mathf.Max(0f, duracionSegundos);
+        corriendo = true;
+
+        if (bannerDerrota3 != null)
+        {
+            bannerDerrota3.SetActive(false);
+        }
+
+        RestaurarJugador();
+        ActualizarTexto();
+    }
+
+    public void ReiniciarTemporizadorPorRespawnPoint()
+    {
+        if (HayVictoriaActiva()) return;
+
+        if (Time.unscaledTime - ultimoReinicioCheckpoint < cooldownReinicioCheckpoint) return;
+        ultimoReinicioCheckpoint = Time.unscaledTime;
+
+        congeladoPorEliminationZone = false;
+        tiempoRestante = Mathf.Max(0f, duracionSegundos);
+        derrotaActivada = false;
+        corriendo = true;
+
+        if (bannerDerrota3 != null)
+        {
+            bannerDerrota3.SetActive(false);
+        }
+
+        ActualizarTexto();
+    }
+
+    public void ReiniciarTemporizadorPorDerrotaORespawn()
+    {
+        if (HayVictoriaActiva()) return;
+
+        congeladoPorEliminationZone = false;
+        tiempoRestante = Mathf.Max(0f, duracionSegundos);
+        derrotaActivada = false;
+        corriendo = true;
+
+        if (bannerDerrota3 != null)
+        {
+            bannerDerrota3.SetActive(false);
+        }
+
+        RestaurarJugador();
+        ActualizarTexto();
+    }
+
+    public void ReiniciarTemporizadorPorEliminationZone()
+    {
+        if (!reiniciarAlTocarEliminationZone || HayVictoriaActiva()) return;
+
+        if (Time.unscaledTime - ultimoReinicioEliminationZone < cooldownReinicioEliminationZone) return;
+        ultimoReinicioEliminationZone = Time.unscaledTime;
+
+        congeladoPorEliminationZone = false;
+        tiempoRestante = Mathf.Max(0f, duracionSegundos);
+        derrotaActivada = false;
+        corriendo = true;
+
+        if (bannerDerrota3 != null)
+        {
+            bannerDerrota3.SetActive(false);
+        }
+
+        ActualizarTexto();
+    }
+
+    private void OnEnable()
+    {
+        EliminationZone.OnPersonajeEliminadoEnZona += ManejarPersonajeEliminadoEnZona;
+        EliminationZone.OnReinicioTemporizadorSolicitado += ManejarReinicioSolicitadoEnZona;
+        SceneManager.sceneLoaded += OnEscenaCargada;
+    }
+
+    private void OnDisable()
+    {
+        EliminationZone.OnPersonajeEliminadoEnZona -= ManejarPersonajeEliminadoEnZona;
+        EliminationZone.OnReinicioTemporizadorSolicitado -= ManejarReinicioSolicitadoEnZona;
+        SceneManager.sceneLoaded -= OnEscenaCargada;
     }
 
     private void Awake()
@@ -91,6 +210,21 @@ public class TemporizadorDerrotaNivel3 : MonoBehaviour
         {
             audioSourceDerrota.playOnAwake = false;
         }
+
+        VincularEliminationZonePorNombre();
+    }
+
+    private void OnEscenaCargada(Scene escena, LoadSceneMode modo)
+    {
+        congeladoPorEliminationZone = false;
+        VincularEliminationZonePorNombre();
+    }
+
+    private void OnValidate()
+    {
+        duracionSegundos = Mathf.Max(0f, duracionSegundos);
+        cooldownReinicioCheckpoint = Mathf.Max(0f, cooldownReinicioCheckpoint);
+        cooldownReinicioEliminationZone = Mathf.Max(0f, cooldownReinicioEliminationZone);
     }
 
     private void Start()
@@ -105,11 +239,63 @@ public class TemporizadorDerrotaNivel3 : MonoBehaviour
             jugador.transform.position = puntoReaparicion.position;
         }
 
+        VincularEliminationZonePorNombre();
+
         tiempoRestante = Mathf.Max(0f, duracionSegundos);
+        congeladoPorEliminationZone = false;
         corriendo = true;
         derrotaActivada = false;
         victoriaConseguida = false;
         ActualizarTexto();
+    }
+
+    private void VincularEliminationZonePorNombre()
+    {
+        colliderEliminationZone = null;
+
+        if (!string.IsNullOrWhiteSpace(nombreEliminationZone))
+        {
+            GameObject zona = GameObject.Find(nombreEliminationZone);
+            if (zona == null)
+            {
+                Transform[] todos = FindObjectsByType<Transform>(FindObjectsInactive.Include);
+                for (int i = 0; i < todos.Length; i++)
+                {
+                    if (todos[i] != null && todos[i].gameObject.name == nombreEliminationZone)
+                    {
+                        zona = todos[i].gameObject;
+                        break;
+                    }
+                }
+            }
+
+            if (zona != null)
+            {
+                colliderEliminationZone = zona.GetComponent<Collider2D>();
+                if (colliderEliminationZone == null)
+                {
+                    colliderEliminationZone = zona.GetComponentInChildren<Collider2D>(true);
+                }
+            }
+        }
+
+        if (jugador == null && !string.IsNullOrWhiteSpace(tagJugador))
+        {
+            GameObject playerObj = GameObject.FindGameObjectWithTag(tagJugador);
+            if (playerObj != null)
+            {
+                jugador = playerObj;
+            }
+        }
+
+        if (jugador != null)
+        {
+            collidersJugador = jugador.GetComponentsInChildren<Collider2D>(true);
+        }
+        else
+        {
+            collidersJugador = null;
+        }
     }
 
     private void Update()
@@ -121,7 +307,12 @@ public class TemporizadorDerrotaNivel3 : MonoBehaviour
             return;
         }
 
-        if (!corriendo) return;
+        if (reiniciarAlTocarEliminationZone)
+        {
+            VerificarContactoEliminationZone();
+        }
+
+        if (congeladoPorEliminationZone || !corriendo) return;
 
         tiempoRestante -= Time.deltaTime;
 
@@ -137,9 +328,63 @@ public class TemporizadorDerrotaNivel3 : MonoBehaviour
         ActualizarTexto();
     }
 
+    private void VerificarContactoEliminationZone()
+    {
+        if (colliderEliminationZone == null)
+        {
+            VincularEliminationZonePorNombre();
+            if (colliderEliminationZone == null) return;
+        }
+
+        if (collidersJugador == null || collidersJugador.Length == 0)
+        {
+            if (jugador != null)
+            {
+                collidersJugador = jugador.GetComponentsInChildren<Collider2D>(true);
+            }
+            if (collidersJugador == null || collidersJugador.Length == 0) return;
+        }
+
+        for (int i = 0; i < collidersJugador.Length; i++)
+        {
+            Collider2D colPlayer = collidersJugador[i];
+            if (colPlayer == null || !colPlayer.enabled || !colPlayer.gameObject.activeInHierarchy) continue;
+
+            if (colliderEliminationZone.IsTouching(colPlayer))
+            {
+                ReiniciarTemporizadorPorEliminationZone();
+                break;
+            }
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other == null) return;
+
+        if (reiniciarAlTocarEliminationZone &&
+            !string.IsNullOrWhiteSpace(nombreEliminationZone) &&
+            other.gameObject.name == nombreEliminationZone)
+        {
+            ReiniciarTemporizadorPorEliminationZone();
+            return;
+        }
+
+        if (!string.IsNullOrWhiteSpace(tagRespawnPoint) && other.CompareTag(tagRespawnPoint))
+        {
+            ReiniciarTemporizadorPorRespawnPoint();
+        }
+    }
+
     public void RepetirNivel()
     {
         Time.timeScale = 1f;
+        congeladoPorEliminationZone = false;
+        tiempoRestante = Mathf.Max(0f, duracionSegundos);
+        derrotaActivada = false;
+        corriendo = true;
+        ActualizarTexto();
+
         Scene escenaActual = SceneManager.GetActiveScene();
         SceneManager.LoadScene(escenaActual.name);
     }
@@ -200,6 +445,55 @@ public class TemporizadorDerrotaNivel3 : MonoBehaviour
                 rb.linearVelocity = Vector2.zero;
                 rb.angularVelocity = 0f;
                 rb.simulated = false;
+            }
+        }
+    }
+
+    private void RestaurarJugador()
+    {
+        if (scriptsMovimientoJugador != null)
+        {
+            for (int i = 0; i < scriptsMovimientoJugador.Length; i++)
+            {
+                if (scriptsMovimientoJugador[i] != null)
+                {
+                    scriptsMovimientoJugador[i].enabled = true;
+                }
+            }
+        }
+
+        if (jugador != null)
+        {
+            MonoBehaviour[] componentes = jugador.GetComponentsInChildren<MonoBehaviour>(true);
+            for (int i = 0; i < componentes.Length; i++)
+            {
+                MonoBehaviour comp = componentes[i];
+                if (comp == null || comp == this) continue;
+
+                string nombreTipo = comp.GetType().Name;
+                if (nombreTipo.Contains("Movement") || nombreTipo.Contains("Ability"))
+                {
+                    comp.enabled = true;
+                }
+            }
+
+            Rigidbody2D rb = jugador.GetComponentInChildren<Rigidbody2D>(true);
+            if (rb != null)
+            {
+                rb.simulated = true;
+                rb.linearVelocity = Vector2.zero;
+                rb.angularVelocity = 0f;
+            }
+
+            if (detenerAudiosJugadorAlPerder)
+            {
+                AudioSource[] fuentesJugador = jugador.GetComponentsInChildren<AudioSource>(true);
+                for (int i = 0; i < fuentesJugador.Length; i++)
+                {
+                    AudioSource src = fuentesJugador[i];
+                    if (src == null) continue;
+                    src.mute = false;
+                }
             }
         }
     }
