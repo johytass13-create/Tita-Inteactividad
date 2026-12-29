@@ -40,6 +40,9 @@ public class VozDelayCarbunco : MonoBehaviour
     // Mantiene el estado mute/activo incluso tras perder o reiniciar el nivel
     public bool persistirEstadoEntreReinicios = true;
 
+    // Si está activo, al pulsar Reintentar con checkpoint ya tomado la voz no se corta ni reinicia
+    public bool conservarVozAlReintentarEnCheckpoint = true;
+
     [Header("Sonido del Botón de Volumen")]
     // Clip que suena cada vez que se pulsa el botón (independiente de mute y reinicios)
     public AudioClip clipSonidoBotonVolumen;
@@ -67,6 +70,7 @@ public class VozDelayCarbunco : MonoBehaviour
     private Coroutine rutinaDelay;
     private bool pausadaPorMenuPausa = false;
     private bool silenciadaLocal = false;
+    private bool ignorarSiguienteReinicioPorCheckpoint = false;
 
     private bool EstaSilenciada => persistirEstadoEntreReinicios ? vozSilenciadaGlobal : silenciadaLocal;
 
@@ -83,6 +87,9 @@ public class VozDelayCarbunco : MonoBehaviour
         SceneManager.sceneLoaded -= OnEscenaCargada;
         SceneManager.sceneLoaded += OnEscenaCargada;
 
+        UIPausaScript.OnReintentarEnCheckpoint -= OnReintentarEnCheckpoint;
+        UIPausaScript.OnReintentarEnCheckpoint += OnReintentarEnCheckpoint;
+
         AplicarEstadoSilencioAudio(mantenerPosicion: false);
         ReconectarBotonesDeEscena();
         RefrescarSpriteBoton();
@@ -91,6 +98,28 @@ public class VozDelayCarbunco : MonoBehaviour
     private void OnDestroy()
     {
         SceneManager.sceneLoaded -= OnEscenaCargada;
+        UIPausaScript.OnReintentarEnCheckpoint -= OnReintentarEnCheckpoint;
+    }
+
+    private void OnReintentarEnCheckpoint()
+    {
+        if (!conservarVozAlReintentarEnCheckpoint) return;
+
+        ignorarSiguienteReinicioPorCheckpoint = true;
+        pausadaPorMenuPausa = false;
+
+        if (audioSource != null && audioSource.clip != null)
+        {
+            audioSource.volume = volumen;
+            audioSource.mute = EstaSilenciada;
+
+            if (!EstaSilenciada && audioSource.time > 0f && !audioSource.isPlaying)
+            {
+                audioSource.UnPause();
+            }
+        }
+
+        RefrescarSpriteBoton();
     }
 
     private void OnEscenaCargada(Scene escena, LoadSceneMode modo)
@@ -158,11 +187,15 @@ public class VozDelayCarbunco : MonoBehaviour
                 btn.onClick.RemoveListener(BotonReanudar);
                 btn.onClick.AddListener(BotonReanudar);
             }
-            else if ((!string.IsNullOrWhiteSpace(nombreBotonReintentar) && nombreObj == nombreBotonReintentar) ||
-                     (!string.IsNullOrWhiteSpace(nombreBotonReiniciar) && nombreObj == nombreBotonReiniciar))
+            else if (!string.IsNullOrWhiteSpace(nombreBotonReiniciar) && nombreObj == nombreBotonReiniciar)
             {
                 btn.onClick.RemoveListener(ReiniciarEstadoVoz);
                 btn.onClick.AddListener(ReiniciarEstadoVoz);
+            }
+            else if (!string.IsNullOrWhiteSpace(nombreBotonReintentar) && nombreObj == nombreBotonReintentar)
+            {
+                // Se asegura de no resetear la voz si se reconectó antes
+                btn.onClick.RemoveListener(ReiniciarEstadoVoz);
             }
         }
 
@@ -337,6 +370,13 @@ public class VozDelayCarbunco : MonoBehaviour
     // Limpia pausa del menú pero conserva el estado silenciado si el usuario activó C.Volumen
     public void ReiniciarEstadoVoz()
     {
+        if (ignorarSiguienteReinicioPorCheckpoint)
+        {
+            ignorarSiguienteReinicioPorCheckpoint = false;
+            OnReintentarEnCheckpoint();
+            return;
+        }
+
         pausadaPorMenuPausa = false;
         IniciarConDelay();
     }

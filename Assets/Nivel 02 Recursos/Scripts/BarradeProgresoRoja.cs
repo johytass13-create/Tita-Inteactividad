@@ -114,13 +114,26 @@ public class BarradeProgresoRoja : MonoBehaviour
             rutinaAudioDerrota = null;
         }
 
-        ReproducirAudio2DCentrado(audioBotonRepetir, volumenAudioBotonRepetir, persistirEntreEscenas: true);
-
-        Time.timeScale = 1f;
+        // Resetea por completo el progreso y la última posición de checkpoints antes de recargar
+        if (GestorCheckpointsNivel2.Instancia != null)
+        {
+            GestorCheckpointsNivel2.Instancia.ReiniciarProgresoEscena();
+        }
 
         string escenaACargar = string.IsNullOrWhiteSpace(nombreEscenaNivel)
             ? SceneManager.GetActiveScene().name
             : nombreEscenaNivel;
+
+        // Limpieza defensiva de PlayerPrefs para garantizar inicio desde cero en la escena
+        PlayerPrefs.DeleteKey($"CP_Lista_{escenaACargar}");
+        PlayerPrefs.DeleteKey($"CP_PosX_{escenaACargar}");
+        PlayerPrefs.DeleteKey($"CP_PosY_{escenaACargar}");
+        PlayerPrefs.DeleteKey($"CP_TienePos_{escenaACargar}");
+        PlayerPrefs.Save();
+
+        ReproducirAudio2DCentrado(audioBotonRepetir, volumenAudioBotonRepetir, persistirEntreEscenas: true);
+
+        Time.timeScale = 1f;
 
         SceneManager.LoadScene(escenaACargar);
     }

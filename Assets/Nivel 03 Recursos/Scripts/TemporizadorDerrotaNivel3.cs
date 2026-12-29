@@ -17,8 +17,24 @@ public class TemporizadorDerrotaNivel3 : MonoBehaviour
     public GameObject bannerDerrota3;
 
     [Header("Duración")]
-    // 300 segundos = 5:00
+    // 300 segundos = 5:00 (base sin checkpoint)
     public float duracionSegundos = 300f;
+
+    [Header("Duración Escalonada por Checkpoint (Nivel 3)")]
+    public bool usarDuracionPorCheckpoint = true;
+    public string idCheckpoint1 = "CP3_01";
+    // 180 segundos = 3:00
+    public float duracionCheckpoint1Segundos = 180f;
+    [Range(0f, 10f)]
+    [Tooltip("Reservado/opcional: el reinicio al reaparecer es inmediato para que baje de una")]
+    public float delayCheckpoint1Segundos = 3f;
+
+    public string idCheckpoint2 = "CP3_02";
+    // 90 segundos = 1:30
+    public float duracionCheckpoint2Segundos = 90f;
+    [Range(0f, 10f)]
+    [Tooltip("Reservado/opcional: el reinicio al reaparecer es inmediato para que baje de una")]
+    public float delayCheckpoint2Segundos = 3f;
 
     [Header("Reinicio en Derrota y Respawn Point")]
     public string tagRespawnPoint = "RespawnPoint";
@@ -30,8 +46,11 @@ public class TemporizadorDerrotaNivel3 : MonoBehaviour
     public string tagJugador = "Player";
     public float cooldownReinicioEliminationZone = 1.0f;
 
-    // Déjalo desactivado si EliminationZone ya controla el congelamiento + 4s + reinicio
+    // Déjalo desactivado si EliminationZone ya controla el congelamiento + delay + reinicio
     public bool reiniciarAlTocarEliminationZone = false;
+
+    // Respaldo: garantiza reinicio a 5:00 si muere por EliminationZone sin checkpoint y no recarga escena
+    public bool reiniciarEnEliminationZoneSinCheckpoint = true;
 
     [Header("Congelar Jugador al Terminar")]
     public GameObject jugador;
@@ -55,6 +74,7 @@ public class TemporizadorDerrotaNivel3 : MonoBehaviour
     private bool congeladoPorEliminationZone = false;
     private bool derrotaActivada = false;
     private bool victoriaConseguida = false;
+    private string ultimoIdCheckpointCacheado = string.Empty;
     private Collider2D colliderEliminationZone;
     private Collider2D[] collidersJugador;
 
@@ -62,6 +82,88 @@ public class TemporizadorDerrotaNivel3 : MonoBehaviour
     {
         if (string.IsNullOrWhiteSpace(nombreEscenaValida)) return true;
         return SceneManager.GetActiveScene().name == nombreEscenaValida;
+    }
+
+    private string ObtenerUltimoIdCheckpoint()
+    {
+        if (!string.IsNullOrWhiteSpace(CheckpointNivel3Item.UltimoIdCheckpointTomado))
+        {
+            return CheckpointNivel3Item.UltimoIdCheckpointTomado;
+        }
+
+        if (CheckpointNivel3Item.InstanciaActiva != null &&
+            !string.IsNullOrWhiteSpace(CheckpointNivel3Item.InstanciaActiva.idCheckpoint))
+        {
+            return CheckpointNivel3Item.InstanciaActiva.idCheckpoint;
+        }
+
+        return ultimoIdCheckpointCacheado;
+    }
+
+    private void ManejarCheckpointTomado(string idCheckpoint, Vector3 _)
+    {
+        if (!string.IsNullOrWhiteSpace(idCheckpoint))
+        {
+            ultimoIdCheckpointCacheado = idCheckpoint;
+        }
+    }
+
+    private float ObtenerDuracionActiva()
+    {
+        float baseDuracion = Mathf.Max(0f, duracionSegundos);
+
+        if (!usarDuracionPorCheckpoint || !EsEscenaValida() || !CheckpointNivel3Item.TieneCheckpointEnSesion)
+        {
+            return baseDuracion;
+        }
+
+        string ultimoId = ObtenerUltimoIdCheckpoint();
+
+        if (!string.IsNullOrWhiteSpace(idCheckpoint2) && ultimoId == idCheckpoint2)
+        {
+            return Mathf.Max(0f, duracionCheckpoint2Segundos);
+        }
+
+        if (!string.IsNullOrWhiteSpace(idCheckpoint1) && ultimoId == idCheckpoint1)
+        {
+            return Mathf.Max(0f, duracionCheckpoint1Segundos);
+        }
+
+        return baseDuracion;
+    }
+
+    private void AplicarReinicioInmediato(bool restaurarJugador, bool respetarCooldownCheckpoint)
+    {
+        if (HayVictoriaActiva()) return;
+
+        if (respetarCooldownCheckpoint)
+        {
+            if (Time.unscaledTime - ultimoReinicioCheckpoint < cooldownReinicioCheckpoint) return;
+            ultimoReinicioCheckpoint = Time.unscaledTime;
+        }
+
+        congeladoPorEliminationZone = false;
+        derrotaActivada = false;
+        tiempoRestante = ObtenerDuracionActiva();
+        corriendo = true;
+
+        if (bannerDerrota3 != null)
+        {
+            bannerDerrota3.SetActive(false);
+        }
+
+        if (restaurarJugador)
+        {
+            RestaurarJugador();
+        }
+
+        ActualizarTexto();
+    }
+
+    private void ManejarReintentarNivel3ConCheckpoint()
+    {
+        if (!EsEscenaValida()) return;
+        AplicarReinicioInmediato(restaurarJugador: true, respetarCooldownCheckpoint: false);
     }
 
     private bool HayVictoriaActiva()
@@ -83,7 +185,6 @@ public class TemporizadorDerrotaNivel3 : MonoBehaviour
         ActualizarTexto();
     }
 
-    // 1) Congela el temporizador en el segundo exacto donde el jugador toca EliminationZone
     private void ManejarPersonajeEliminadoEnZona(string nombreEscena)
     {
         if (!EsEscenaValida() || nombreEscena != SceneManager.GetActiveScene().name) return;
@@ -98,7 +199,6 @@ public class TemporizadorDerrotaNivel3 : MonoBehaviour
         ActualizarTexto();
     }
 
-    // 2) Tras los 4 segundos de EliminationZone, vuelve a 5:00 y reanuda el conteo
     private void ManejarReinicioSolicitadoEnZona(string nombreEscena)
     {
         if (!EsEscenaValida() || nombreEscena != SceneManager.GetActiveScene().name) return;
@@ -107,58 +207,17 @@ public class TemporizadorDerrotaNivel3 : MonoBehaviour
 
     public void ReiniciarYReanudarTemporizadorTrasEspera()
     {
-        if (HayVictoriaActiva()) return;
-
-        congeladoPorEliminationZone = false;
-        derrotaActivada = false;
-        tiempoRestante = Mathf.Max(0f, duracionSegundos);
-        corriendo = true;
-
-        if (bannerDerrota3 != null)
-        {
-            bannerDerrota3.SetActive(false);
-        }
-
-        RestaurarJugador();
-        ActualizarTexto();
+        AplicarReinicioInmediato(restaurarJugador: true, respetarCooldownCheckpoint: false);
     }
 
     public void ReiniciarTemporizadorPorRespawnPoint()
     {
-        if (HayVictoriaActiva()) return;
-
-        if (Time.unscaledTime - ultimoReinicioCheckpoint < cooldownReinicioCheckpoint) return;
-        ultimoReinicioCheckpoint = Time.unscaledTime;
-
-        congeladoPorEliminationZone = false;
-        tiempoRestante = Mathf.Max(0f, duracionSegundos);
-        derrotaActivada = false;
-        corriendo = true;
-
-        if (bannerDerrota3 != null)
-        {
-            bannerDerrota3.SetActive(false);
-        }
-
-        ActualizarTexto();
+        AplicarReinicioInmediato(restaurarJugador: false, respetarCooldownCheckpoint: true);
     }
 
     public void ReiniciarTemporizadorPorDerrotaORespawn()
     {
-        if (HayVictoriaActiva()) return;
-
-        congeladoPorEliminationZone = false;
-        tiempoRestante = Mathf.Max(0f, duracionSegundos);
-        derrotaActivada = false;
-        corriendo = true;
-
-        if (bannerDerrota3 != null)
-        {
-            bannerDerrota3.SetActive(false);
-        }
-
-        RestaurarJugador();
-        ActualizarTexto();
+        AplicarReinicioInmediato(restaurarJugador: true, respetarCooldownCheckpoint: false);
     }
 
     public void ReiniciarTemporizadorPorEliminationZone()
@@ -168,21 +227,13 @@ public class TemporizadorDerrotaNivel3 : MonoBehaviour
         if (Time.unscaledTime - ultimoReinicioEliminationZone < cooldownReinicioEliminationZone) return;
         ultimoReinicioEliminationZone = Time.unscaledTime;
 
-        congeladoPorEliminationZone = false;
-        tiempoRestante = Mathf.Max(0f, duracionSegundos);
-        derrotaActivada = false;
-        corriendo = true;
-
-        if (bannerDerrota3 != null)
-        {
-            bannerDerrota3.SetActive(false);
-        }
-
-        ActualizarTexto();
+        AplicarReinicioInmediato(restaurarJugador: false, respetarCooldownCheckpoint: false);
     }
 
     private void OnEnable()
     {
+        CheckpointNivel3Item.OnCheckpointTomado += ManejarCheckpointTomado;
+        UIPausaScript.OnReintentarNivel3ConCheckpoint += ManejarReintentarNivel3ConCheckpoint;
         EliminationZone.OnPersonajeEliminadoEnZona += ManejarPersonajeEliminadoEnZona;
         EliminationZone.OnReinicioTemporizadorSolicitado += ManejarReinicioSolicitadoEnZona;
         SceneManager.sceneLoaded += OnEscenaCargada;
@@ -190,6 +241,8 @@ public class TemporizadorDerrotaNivel3 : MonoBehaviour
 
     private void OnDisable()
     {
+        CheckpointNivel3Item.OnCheckpointTomado -= ManejarCheckpointTomado;
+        UIPausaScript.OnReintentarNivel3ConCheckpoint -= ManejarReintentarNivel3ConCheckpoint;
         EliminationZone.OnPersonajeEliminadoEnZona -= ManejarPersonajeEliminadoEnZona;
         EliminationZone.OnReinicioTemporizadorSolicitado -= ManejarReinicioSolicitadoEnZona;
         SceneManager.sceneLoaded -= OnEscenaCargada;
@@ -217,12 +270,17 @@ public class TemporizadorDerrotaNivel3 : MonoBehaviour
     private void OnEscenaCargada(Scene escena, LoadSceneMode modo)
     {
         congeladoPorEliminationZone = false;
+        ultimoIdCheckpointCacheado = string.Empty;
         VincularEliminationZonePorNombre();
     }
 
     private void OnValidate()
     {
         duracionSegundos = Mathf.Max(0f, duracionSegundos);
+        duracionCheckpoint1Segundos = Mathf.Max(0f, duracionCheckpoint1Segundos);
+        delayCheckpoint1Segundos = Mathf.Clamp(delayCheckpoint1Segundos, 0f, 10f);
+        duracionCheckpoint2Segundos = Mathf.Max(0f, duracionCheckpoint2Segundos);
+        delayCheckpoint2Segundos = Mathf.Clamp(delayCheckpoint2Segundos, 0f, 10f);
         cooldownReinicioCheckpoint = Mathf.Max(0f, cooldownReinicioCheckpoint);
         cooldownReinicioEliminationZone = Mathf.Max(0f, cooldownReinicioEliminationZone);
     }
@@ -241,7 +299,7 @@ public class TemporizadorDerrotaNivel3 : MonoBehaviour
 
         VincularEliminationZonePorNombre();
 
-        tiempoRestante = Mathf.Max(0f, duracionSegundos);
+        tiempoRestante = ObtenerDuracionActiva();
         congeladoPorEliminationZone = false;
         corriendo = true;
         derrotaActivada = false;
@@ -380,6 +438,7 @@ public class TemporizadorDerrotaNivel3 : MonoBehaviour
     {
         Time.timeScale = 1f;
         congeladoPorEliminationZone = false;
+        ultimoIdCheckpointCacheado = string.Empty;
         tiempoRestante = Mathf.Max(0f, duracionSegundos);
         derrotaActivada = false;
         corriendo = true;

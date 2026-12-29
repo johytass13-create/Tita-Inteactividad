@@ -67,7 +67,7 @@ public class ScriptVictoria3 : MonoBehaviour
     public void AvanzarACreditos()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene("Creditos");
+        SceneManager.LoadScene("FraseCierre");
     }
 
     private void OnTriggerEnter2D(Collider2D other)

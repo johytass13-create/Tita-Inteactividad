@@ -1,10 +1,17 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class UIPausaScript : MonoBehaviour
 {
+    public static event Action OnReintentarEnCheckpoint;
+    public static event Action OnReintentarNivel3ConCheckpoint;
+
     [Header("Escena de menú")]
     [SerializeField] private string nombreEscenaMenu = "MenuInicial";
+
+    [Header("Escena de Nivel 3 (Checkpoints sin recargar)")]
+    [SerializeField] private string nombreEscenaNivel3 = "Nivel3Chuzalongo";
 
     [Header("Botones que se despliegan al pulsar Pausa")]
     [SerializeField] private GameObject botonReanudar;
@@ -25,6 +32,10 @@ public class UIPausaScript : MonoBehaviour
 
     [Range(0f, 1f)]
     [SerializeField] private float volumenSonidos = 1f;
+
+    [Header("Referencias de Reintentar / Reiniciar")]
+    [SerializeField] private Transform jugador;
+    [SerializeField] private string tagJugador = "Player";
 
     private bool estaPausado = false;
 
@@ -77,6 +88,18 @@ public class UIPausaScript : MonoBehaviour
         }
     }
 
+    private Transform ObtenerJugador()
+    {
+        if (jugador != null) return jugador;
+
+        GameObject objJugador = GameObject.FindGameObjectWithTag(tagJugador);
+        if (objJugador != null)
+        {
+            jugador = objJugador.transform;
+        }
+        return jugador;
+    }
+
     // Solo reproduce el sonido de BotonCasa
     public void ReproducirSonidoBotonCasa()
     {
@@ -102,9 +125,42 @@ public class UIPausaScript : MonoBehaviour
     {
         estaPausado = false;
         Time.timeScale = 1f;
+        ConfigurarVisibilidadBotonesPausa(false);
         ReproducirSonido(sonidoBotonReintentar, true);
 
         string escenaActual = SceneManager.GetActiveScene().name;
+        Transform targetJugador = ObtenerJugador();
+
+        // 1) Nivel 3: si cogió Checkpoint1 (CP3_01) o Checkpoint2 (CP3_02), vuelve al último y ajusta temporizador
+        if (!string.IsNullOrWhiteSpace(nombreEscenaNivel3) &&
+            escenaActual == nombreEscenaNivel3 &&
+            CheckpointNivel3Item.TieneCheckpointEnSesion)
+        {
+            if (targetJugador != null)
+            {
+                Rigidbody2D rb = targetJugador.GetComponent<Rigidbody2D>();
+                CheckpointNivel3Item.ReaparecerJugadorEnUltimoCheckpoint(targetJugador, rb, reproducirAudio: true);
+            }
+
+            OnReintentarNivel3ConCheckpoint?.Invoke();
+            OnReintentarEnCheckpoint?.Invoke();
+            return;
+        }
+
+        // 2) Nivel 2 (y otras escenas con GestorCheckpointsNivel2)
+        GestorCheckpointsNivel2 gestor = GestorCheckpointsNivel2.Instancia;
+        if (targetJugador != null && gestor != null &&
+            gestor.TryObtenerPosicionUltimoCheckpoint(out Vector3 _))
+        {
+            Rigidbody2D rb = targetJugador.GetComponent<Rigidbody2D>();
+            gestor.ReaparecerJugador(targetJugador, rb);
+
+            // Conserva la voz en off en curso sin cortarla ni reiniciarla
+            OnReintentarEnCheckpoint?.Invoke();
+            return;
+        }
+
+        // Respaldo si aún no se ha tomado ningún checkpoint en la sesión: vuelve al inicio recargando escena
         SceneManager.LoadScene(escenaActual);
     }
 
@@ -129,6 +185,20 @@ public class UIPausaScript : MonoBehaviour
         ReproducirSonido(sonidoBotonReiniciar, true);
 
         string escenaActual = SceneManager.GetActiveScene().name;
+
+        CheckpointNivel3Item.ReiniciarProgresoNivel3();
+
+        if (GestorCheckpointsNivel2.Instancia != null)
+        {
+            GestorCheckpointsNivel2.Instancia.ReiniciarProgresoEscena();
+        }
+
+        PlayerPrefs.DeleteKey($"CP_Lista_{escenaActual}");
+        PlayerPrefs.DeleteKey($"CP_PosX_{escenaActual}");
+        PlayerPrefs.DeleteKey($"CP_PosY_{escenaActual}");
+        PlayerPrefs.DeleteKey($"CP_TienePos_{escenaActual}");
+        PlayerPrefs.Save();
+
         SceneManager.LoadScene(escenaActual);
     }
 

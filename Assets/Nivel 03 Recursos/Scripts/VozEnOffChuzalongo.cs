@@ -83,6 +83,8 @@ public class VozDelayChuzalongo : MonoBehaviour
 
         SceneManager.sceneLoaded -= OnEscenaCargada;
         SceneManager.sceneLoaded += OnEscenaCargada;
+        UIPausaScript.OnReintentarNivel3ConCheckpoint -= ConservarVozAlReintentarEnCheckpoint;
+        UIPausaScript.OnReintentarNivel3ConCheckpoint += ConservarVozAlReintentarEnCheckpoint;
 
         AplicarEstadoSilencioAudio(mantenerPosicion: false);
         ReconectarBotonesDeEscena();
@@ -92,6 +94,46 @@ public class VozDelayChuzalongo : MonoBehaviour
     private void OnDestroy()
     {
         SceneManager.sceneLoaded -= OnEscenaCargada;
+        UIPausaScript.OnReintentarNivel3ConCheckpoint -= ConservarVozAlReintentarEnCheckpoint;
+    }
+
+    private void ConservarVozAlReintentarEnCheckpoint()
+    {
+        pausadaPorBoton = false;
+
+        if (audioSource == null)
+        {
+            audioSource = GetComponent<AudioSource>();
+        }
+
+        if (audioSource == null || clipVozEnOff == null) return;
+
+        audioSource.clip = clipVozEnOff;
+        audioSource.loop = reproducirEnLoop;
+        audioSource.volume = Mathf.Clamp01(volumen);
+        audioSource.mute = EstaSilenciada;
+
+        // Si ya está reproduciendo o aún está en su delay inicial, no se toca ni se reinicia
+        if (audioSource.isPlaying || rutinaDelay != null)
+        {
+            RefrescarSpriteBoton();
+            return;
+        }
+
+        // Si estaba pausada por el botón, se reanuda desde su posición actual
+        if (audioSource.time > 0f)
+        {
+            if (!EstaSilenciada)
+            {
+                audioSource.UnPause();
+            }
+        }
+        else if (!EstaSilenciada)
+        {
+            audioSource.Play();
+        }
+
+        RefrescarSpriteBoton();
     }
 
     private void OnEscenaCargada(Scene escena, LoadSceneMode modo)
@@ -160,11 +202,15 @@ public class VozDelayChuzalongo : MonoBehaviour
                 btn.onClick.RemoveListener(BotonReanudar);
                 btn.onClick.AddListener(BotonReanudar);
             }
-            else if ((!string.IsNullOrWhiteSpace(nombreBotonReiniciar) && nombreObj == nombreBotonReiniciar) ||
-                     (!string.IsNullOrWhiteSpace(nombreBotonReintentar) && nombreObj == nombreBotonReintentar))
+            else if (!string.IsNullOrWhiteSpace(nombreBotonReiniciar) && nombreObj == nombreBotonReiniciar)
             {
                 btn.onClick.RemoveListener(ReiniciarEstadoVoz);
                 btn.onClick.AddListener(ReiniciarEstadoVoz);
+            }
+            else if (!string.IsNullOrWhiteSpace(nombreBotonReintentar) && nombreObj == nombreBotonReintentar)
+            {
+                // Al reintentar en checkpoint no se reinicia la voz en off
+                btn.onClick.RemoveListener(ReiniciarEstadoVoz);
             }
         }
 
@@ -336,7 +382,7 @@ public class VozDelayChuzalongo : MonoBehaviour
         }
     }
 
-    // Limpia pausa y reinicia el ciclo al pulsar BotonReiniciar o BotonReintentar
+    // Limpia pausa y reinicia el ciclo al pulsar BotonReiniciar
     public void ReiniciarEstadoVoz()
     {
         pausadaPorBoton = false;

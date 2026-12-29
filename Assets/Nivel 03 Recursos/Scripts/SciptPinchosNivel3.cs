@@ -5,8 +5,11 @@ using UnityEngine;
 public class ScriptPinchosNivel3 : MonoBehaviour
 {
     [Header("Reaparición sin perder progreso")]
-    // Arrastra aquí un Transform vacío en la escena (por ejemplo Punto_De_Reaparicion2). Si queda vacío, usa la posición inicial del jugador.
+    // Respaldo si aún no se ha tomado ningún checkpoint en Nivel3Chuzalongo
     public Transform puntoReaparicion;
+
+    // Prioriza el último checkpoint tomado en CheckpointNivel3Item
+    public bool usarUltimoCheckpointSiExiste = true;
 
     // Tiempo total que dura el estado de golpe/muerte repitiendo Sofia_GetHit antes de reaparecer
     public float retrasoReaparicion = 4f;
@@ -35,6 +38,17 @@ public class ScriptPinchosNivel3 : MonoBehaviour
     // Si está activo, silencia/detiene todos los AudioSource del jugador mientras dura la animación de golpe
     public bool detenerAudiosJugadorAlMorir = true;
 
+    [Header("Audio de Respawn (Aparte de Checkpoints)")]
+    [Tooltip("Sonido propio al reaparecer por pinchos, independiente del audio de los checkpoints")]
+    public AudioClip clipReaparicionPinchos;
+
+    [Range(0f, 5f)]
+    public float volumenClipReaparicionPinchos = 1f;
+
+    [Min(0f)]
+    [Tooltip("Delay en segundos tras el respawn para reproducir el sonido propio de pinchos")]
+    public float delaySonidoReaparicionPinchos = 3f;
+
     private bool procesandoMuerte = false;
     private float finInvulnerabilidad = 0f;
     private Vector3 posicionInicialJugador;
@@ -53,6 +67,13 @@ public class ScriptPinchosNivel3 : MonoBehaviour
         {
             temporizadorDerrota = FindAnyObjectByType<TemporizadorDerrotaNivel3>();
         }
+    }
+
+    private void OnValidate()
+    {
+        volumenClipMuerte = Mathf.Max(0f, volumenClipMuerte);
+        volumenClipReaparicionPinchos = Mathf.Max(0f, volumenClipReaparicionPinchos);
+        delaySonidoReaparicionPinchos = Mathf.Max(0f, delaySonidoReaparicionPinchos);
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -181,11 +202,29 @@ public class ScriptPinchosNivel3 : MonoBehaviour
             yield return new WaitForSecondsRealtime(duracionTotalEspera);
         }
 
-        // Mover al jugador al punto de reaparición sin recargar escena ni borrar progreso
+        // Resolver destino: último checkpoint de Nivel 3 si existe; si no, respaldo inicial
+        bool reaparecioEnCheckpoint = false;
+        Vector3 destino = puntoReaparicion != null ? puntoReaparicion.position : posicionInicialJugador;
+
+        if (usarUltimoCheckpointSiExiste &&
+            CheckpointNivel3Item.TryObtenerPosicionUltimoCheckpoint(out Vector3 destinoCheckpoint))
+        {
+            destino = destinoCheckpoint;
+            reaparecioEnCheckpoint = true;
+        }
+
         if (transformJugador != null)
         {
-            Vector3 destino = puntoReaparicion != null ? puntoReaparicion.position : posicionInicialJugador;
+            transformJugador.gameObject.SetActive(true);
             transformJugador.position = destino;
+
+            SpriteRenderer[] renderers = transformJugador.GetComponentsInChildren<SpriteRenderer>(true);
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                renderers[i].enabled = true;
+            }
+
+            Physics2D.SyncTransforms();
         }
 
         // Reactiva el Animator justo al reaparecer para que vuelva a su estado normal (Idle)
@@ -214,6 +253,21 @@ public class ScriptPinchosNivel3 : MonoBehaviour
             }
         }
 
+        // Dispara el sonido de reaparición del checkpoint justo al volver (después de restaurar audios)
+        if (reaparecioEnCheckpoint)
+        {
+            CheckpointNivel3Item.ReproducirSonidoReaparicionEstatico();
+        }
+
+        // Sonido propio al hacer respawn por pinchos con delay de 3s (independiente de checkpoints)
+        if (clipReaparicionPinchos != null)
+        {
+            StartCoroutine(ReproducirSonidoReaparicionPinchosConDelay(
+                clipReaparicionPinchos,
+                volumenClipReaparicionPinchos,
+                delaySonidoReaparicionPinchos));
+        }
+
         // Reinicia el temporizador de 5 minutos justo al reaparecer
         if (reiniciarTemporizadorAlReaparecer)
         {
@@ -230,6 +284,31 @@ public class ScriptPinchosNivel3 : MonoBehaviour
 
         finInvulnerabilidad = Time.time + Mathf.Max(0f, tiempoInvulnerabilidad);
         procesandoMuerte = false;
+    }
+
+    private static IEnumerator ReproducirSonidoReaparicionPinchosConDelay(AudioClip clip, float volumen, float delay)
+    {
+        if (clip == null) yield break;
+
+        float espera = Mathf.Max(0f, delay);
+        if (espera > 0f)
+        {
+            yield return new WaitForSecondsRealtime(espera);
+        }
+
+        GameObject tempAudio = new GameObject("AudioRespawnPinchos_Nivel3");
+        DontDestroyOnLoad(tempAudio);
+
+        AudioSource tempSource = tempAudio.AddComponent<AudioSource>();
+        tempSource.playOnAwake = false;
+        tempSource.loop = false;
+        tempSource.spatialBlend = 0f;
+        tempSource.panStereo = 0f;
+        tempSource.volume = Mathf.Clamp(volumen, 0f, 5f);
+        tempSource.clip = clip;
+        tempSource.Play();
+
+        Destroy(tempAudio, clip.length + 0.25f);
     }
 
     private GameObject ObtenerObjetoAnimado(Transform transformJugador, Animator anim)

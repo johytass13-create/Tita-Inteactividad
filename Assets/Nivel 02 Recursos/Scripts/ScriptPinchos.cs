@@ -24,6 +24,13 @@ public class ScriptPinchos : MonoBehaviour
     [Range(0f, 5f)]
     public float volumenClipMuerte = 1f;
 
+    [Header("Audio al Reaparecer")]
+    [Tooltip("Sonido que se reproduce justo al reaparecer el personaje (puede ser el mismo de EliminationZone)")]
+    public AudioClip clipReaparicion;
+    [Range(0f, 5f)]
+    [Tooltip("Perilla para ajustar el volumen del sonido de reaparición")]
+    public float volumenClipReaparicion = 1f;
+
     private bool procesandoMuerte = false;
     private float finInvulnerabilidad = 0f;
     private Vector3 posicionInicialJugador;
@@ -125,10 +132,22 @@ public class ScriptPinchos : MonoBehaviour
             yield return new WaitForSecondsRealtime(duracionTotalEspera);
         }
 
-        // Mover al jugador al punto de reaparición sin recargar escena ni borrar progreso
+        // Mover al jugador al último checkpoint activo si existe; si no, conserva tu lógica original
+        bool reaparecioEnCheckpoint = false;
         if (transformJugador != null)
         {
-            Vector3 destino = puntoReaparicion != null ? puntoReaparicion.position : posicionInicialJugador;
+            Vector3 destino;
+            if (GestorCheckpointsNivel2.Instancia != null &&
+                GestorCheckpointsNivel2.Instancia.TryObtenerPosicionUltimoCheckpoint(out Vector3 posicionCheckpoint))
+            {
+                destino = posicionCheckpoint;
+                reaparecioEnCheckpoint = true;
+            }
+            else
+            {
+                destino = puntoReaparicion != null ? puntoReaparicion.position : posicionInicialJugador;
+            }
+
             transformJugador.position = destino;
         }
 
@@ -145,6 +164,24 @@ public class ScriptPinchos : MonoBehaviour
             rbJugador.linearVelocity = Vector2.zero;
             rbJugador.angularVelocity = 0f;
             rbJugador.simulated = true;
+        }
+
+        // Reproducir sonido de reaparición propio de pinchos (si está asignado); si no, usa el del gestor en checkpoint
+        if (clipReaparicion != null && transformJugador != null)
+        {
+            AudioSource audioJugador = transformJugador.GetComponent<AudioSource>();
+            if (audioJugador != null)
+            {
+                audioJugador.PlayOneShot(clipReaparicion, Mathf.Max(0f, volumenClipReaparicion));
+            }
+            else
+            {
+                AudioSource.PlayClipAtPoint(clipReaparicion, transformJugador.position, Mathf.Max(0f, volumenClipReaparicion));
+            }
+        }
+        else if (reaparecioEnCheckpoint && GestorCheckpointsNivel2.Instancia != null)
+        {
+            GestorCheckpointsNivel2.Instancia.ReproducirSonidoReaparicion();
         }
 
         finInvulnerabilidad = Time.time + Mathf.Max(0f, tiempoInvulnerabilidad);

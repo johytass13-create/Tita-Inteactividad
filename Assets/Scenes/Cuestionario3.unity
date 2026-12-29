@@ -2339,14 +2339,14 @@ RectTransform:
   m_GameObject: {fileID: 1006982251}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.44314837, y: 0.44314837, z: 0.44314837}
+  m_LocalScale: {x: 0.3804238, y: 0.3804238, z: 0.3804238}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1673592381}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 103, y: -66}
+  m_AnchoredPosition: {x: 103, y: -49}
   m_SizeDelta: {x: 1086, y: 992}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1006982253
@@ -2369,7 +2369,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: eecc210adeb394f4398168b310a63e30, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 212891be1f25a4e8da3594b00bcc6409, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3047,7 +3047,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 7e1ed6996ef264308beda733f4f17ca9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7743089ad77914e888850c7c04eb266c, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3857,14 +3857,14 @@ RectTransform:
   m_GameObject: {fileID: 1454681760}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.44309, y: 0.44309, z: 0.44309}
+  m_LocalScale: {x: 0.38042375, y: 0.38042375, z: 0.38042375}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 370101859}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 103, y: -66}
+  m_AnchoredPosition: {x: 103, y: -49}
   m_SizeDelta: {x: 1086, y: 992}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1454681762
@@ -3887,7 +3887,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: eecc210adeb394f4398168b310a63e30, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 212891be1f25a4e8da3594b00bcc6409, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4814,7 +4814,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 851a63ee123a84bceb7cd8fb689ea37d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 05e52bfc7425c48eb9fcf0bf0f5aabb4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4859,14 +4859,14 @@ RectTransform:
   m_GameObject: {fileID: 1796886777}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.44314837, y: 0.44314837, z: 0.44314837}
+  m_LocalScale: {x: 0.3804238, y: 0.3804238, z: 0.3804238}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1997934935}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 103, y: -66}
+  m_AnchoredPosition: {x: 103, y: -49}
   m_SizeDelta: {x: 1086, y: 992}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1796886779
@@ -4889,7 +4889,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: eecc210adeb394f4398168b310a63e30, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 212891be1f25a4e8da3594b00bcc6409, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
