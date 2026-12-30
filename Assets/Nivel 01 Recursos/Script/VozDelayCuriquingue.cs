@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -79,6 +80,23 @@ public class VozDelayCuriquingue : MonoBehaviour
     {
         if (string.IsNullOrWhiteSpace(nombreEscenaPermitida)) return true;
         return SceneManager.GetActiveScene().name == nombreEscenaPermitida;
+    }
+
+    private static void DetenerSinTocarTime(AudioSource fuente)
+    {
+        if (fuente == null) return;
+
+        try
+        {
+            if (fuente.isPlaying)
+            {
+                fuente.Stop();
+            }
+        }
+        catch (InvalidOperationException)
+        {
+            // Ignorado si el AudioSource está en transición al salir de Play Mode
+        }
     }
 
     private void Awake()
@@ -369,11 +387,11 @@ public class VozDelayCuriquingue : MonoBehaviour
         yaDisparado = true;
         pausadaManualmente = false;
 
+        DetenerSinTocarTime(audioSource);
         audioSource.clip = clipVozEnOff;
         audioSource.loop = reproducirEnLoop;
         audioSource.volume = Mathf.Clamp01(volumen);
         audioSource.mute = EstaSilenciada;
-        audioSource.time = 0f;
 
         if (rutinaEspera != null)
         {
@@ -433,8 +451,7 @@ public class VozDelayCuriquingue : MonoBehaviour
         if (audioSource != null)
         {
             audioSource.loop = false;
-            audioSource.Stop();
-            audioSource.time = 0f;
+            DetenerSinTocarTime(audioSource);
         }
     }
 
@@ -453,8 +470,7 @@ public class VozDelayCuriquingue : MonoBehaviour
         if (audioSource != null)
         {
             audioSource.loop = false;
-            audioSource.Stop();
-            audioSource.time = 0f;
+            DetenerSinTocarTime(audioSource);
         }
     }
 
@@ -490,8 +506,7 @@ public class VozDelayCuriquingue : MonoBehaviour
 
         if (audioSource != null)
         {
-            audioSource.Stop();
-            audioSource.time = 0f;
+            DetenerSinTocarTime(audioSource);
             audioSource.loop = reproducirEnLoop;
             audioSource.volume = Mathf.Clamp01(volumen);
             audioSource.mute = EstaSilenciada;
@@ -541,7 +556,6 @@ public class VozDelayCuriquingue : MonoBehaviour
             audioSource.loop = reproducirEnLoop;
             audioSource.volume = Mathf.Clamp01(volumen);
             audioSource.mute = EstaSilenciada;
-            audioSource.time = 0f;
             audioSource.Play();
 
             if (pausadaManualmente || EstaSilenciada)

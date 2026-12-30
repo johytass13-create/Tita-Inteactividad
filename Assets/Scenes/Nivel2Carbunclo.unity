@@ -381,6 +381,11 @@ MonoBehaviour:
   nombreEscenaTemporizador: Nivel3Chuzalongo
   reiniciarTemporizadorEnNivel3: 1
   delayReinicioTemporizador: 4
+  puntoReaparicionSinCheckpointNivel3: {fileID: 0}
+  nombrePuntoReaparicionSinCheckpoint: "Punto_De_Reaparici\xF3n2"
+  delayRespawnSinCheckpoint: 3
+  sonidoReaparicionSinCheckpoint: {fileID: 0}
+  volumenReaparicionSinCheckpoint: 1
   reaparecerEnUltimoCheckpoint: 1
   delayRespawnCheckpoint: 3
 --- !u!61 &83496913
@@ -32835,7 +32840,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIPausaScript
   nombreEscenaMenu: Menuinicial
+  nombreEscenaNivel2: Nivel2Carbunclo
+  canvasBannersNivel2: {fileID: 656337136}
+  bannerVictoriaNivel2: {fileID: 272190359}
+  botonContinuarNivel2: {fileID: 720363589}
+  bannerRepetirNivel2: {fileID: 653459340}
+  botonRepetirNivel2: {fileID: 1405201130}
+  nombreCanvasBannersNivel2: CanvasBanners
+  nombreBannerVictoriaNivel2: BannerVictoria
+  nombreBotonContinuarNivel2: Boton Continuar
+  nombreBannerRepetirNivel2: BannerRepetir
+  nombreBotonRepetirNivel2: BotonRepetir
   nombreEscenaNivel3: Nivel3Chuzalongo
+  bannerVictoria3: {fileID: 0}
+  botonAvanzar: {fileID: 0}
+  bannerPasaste: {fileID: 0}
+  nombreBannerVictoria3: BannerVictoria3
+  nombreBotonAvanzar: BotonAvanzar
+  nombreBannerPasaste: BannerPasaste
+  bannerDerrota3: {fileID: 0}
+  botonRepetir: {fileID: 0}
+  botonVolverMenu: {fileID: 0}
+  nombreBannerDerrota3: BannerDerrota3
+  nombreBotonRepetir: BotonRepetir
+  nombreBotonVolverMenu: BotonVolverMenu
+  canvasGroupPausa: {fileID: 0}
+  botonesPausaABloquear: []
   botonReanudar: {fileID: 64281988}
   botonOpciones: {fileID: 0}
   botonReiniciar: {fileID: 1975688663}

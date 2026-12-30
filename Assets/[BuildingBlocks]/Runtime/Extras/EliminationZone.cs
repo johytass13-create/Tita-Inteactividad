@@ -26,6 +26,16 @@ namespace Blocks.Extras
         [Min(0f)]
         public float delayReinicioTemporizador = 0f;
 
+        [Header("Respawn Sin Checkpoint (Nivel 3)")]
+        [Tooltip("Si queda vacío, se busca automáticamente el Empty llamado Punto_De_Reaparición2")]
+        public Transform puntoReaparicionSinCheckpointNivel3;
+        public string nombrePuntoReaparicionSinCheckpoint = "Punto_De_Reaparición2";
+        [Min(0f)]
+        public float delayRespawnSinCheckpoint = 3f;
+        public AudioClip sonidoReaparicionSinCheckpoint;
+        [Range(0f, 1f)]
+        public float volumenReaparicionSinCheckpoint = 1f;
+
         [Header("Checkpoints (Opcional)")]
         public bool reaparecerEnUltimoCheckpoint = true;
         [Min(0f)]
@@ -34,7 +44,9 @@ namespace Blocks.Extras
         private AudioSource audioSourceZona;
         private Coroutine rutinaReinicioTemporizador;
         private Coroutine rutinaRespawnCheckpoint;
+        private Coroutine rutinaRespawnSinCheckpoint;
         private bool procesandoRespawnCheckpoint;
+        private bool procesandoRespawnSinCheckpoint;
 
         private void Awake()
         {
@@ -48,6 +60,8 @@ namespace Blocks.Extras
             audioSourceZona.loop = false;
             audioSourceZona.spatialBlend = 0f;
             audioSourceZona.panStereo = 0f;
+
+            ResolverPuntoReaparicionSinCheckpoint();
         }
 
         private void OnTriggerEnter2D(Collider2D other)
@@ -78,23 +92,139 @@ namespace Blocks.Extras
                         RutinaRespawnConDelay(transformJugador, rbJugador, escenaActual, esNivel3));
                 }
             }
+            else if (esNivel3)
+            {
+                if (!procesandoRespawnSinCheckpoint)
+                {
+                    if (rutinaRespawnSinCheckpoint != null)
+                    {
+                        StopCoroutine(rutinaRespawnSinCheckpoint);
+                    }
+                    rutinaRespawnSinCheckpoint = StartCoroutine(
+                        RutinaRespawnSinCheckpointNivel3(transformJugador, rbJugador, escenaActual));
+                }
+            }
             else
             {
                 Vector2 hitPoint = other.ClosestPoint(transform.position);
                 character.TakeDamage(new DamageInfo(character.MaxHealth, null, hitPoint, Vector2.zero));
+            }
+        }
 
-                if (esNivel3)
+        private Transform ResolverPuntoReaparicionSinCheckpoint()
+        {
+            if (puntoReaparicionSinCheckpointNivel3 != null)
+            {
+                return puntoReaparicionSinCheckpointNivel3;
+            }
+
+            if (string.IsNullOrWhiteSpace(nombrePuntoReaparicionSinCheckpoint))
+            {
+                return null;
+            }
+
+            GameObject encontrado = GameObject.Find(nombrePuntoReaparicionSinCheckpoint);
+            if (encontrado == null)
+            {
+                Transform[] todos = FindObjectsByType<Transform>(FindObjectsInactive.Include);
+                for (int i = 0; i < todos.Length; i++)
                 {
-                    OnPersonajeEliminadoEnZona?.Invoke(escenaActual);
-                    DispararReinicioTemporizador(escenaActual);
+                    if (todos[i] != null && todos[i].gameObject.name == nombrePuntoReaparicionSinCheckpoint)
+                    {
+                        encontrado = todos[i].gameObject;
+                        break;
+                    }
                 }
             }
+
+            if (encontrado != null)
+            {
+                puntoReaparicionSinCheckpointNivel3 = encontrado.transform;
+            }
+
+            return puntoReaparicionSinCheckpointNivel3;
+        }
+
+        private IEnumerator RutinaRespawnSinCheckpointNivel3(
+            Transform transformJugador,
+            Rigidbody2D rbJugador,
+            string escenaActual)
+        {
+            procesandoRespawnSinCheckpoint = true;
+
+            if (rbJugador != null)
+            {
+                rbJugador.linearVelocity = Vector2.zero;
+                rbJugador.angularVelocity = 0f;
+                rbJugador.simulated = false;
+            }
+
+            OcultarJugador(transformJugador, out Animator animJugador, out bool animEstabaActivo);
+
+            float espera = Mathf.Max(0f, delayRespawnSinCheckpoint);
+            float transcurrido = 0f;
+            while (transcurrido < espera)
+            {
+                transcurrido += Time.unscaledDeltaTime;
+                yield return null;
+            }
+
+            Transform destinoPunto = ResolverPuntoReaparicionSinCheckpoint();
+            if (transformJugador != null && destinoPunto != null)
+            {
+                Vector3 destino = destinoPunto.position;
+
+                transformJugador.gameObject.SetActive(true);
+
+                if (rbJugador != null)
+                {
+                    rbJugador.bodyType = RigidbodyType2D.Kinematic;
+                    rbJugador.simulated = true;
+                    rbJugador.position = new Vector2(destino.x, destino.y);
+                    rbJugador.linearVelocity = Vector2.zero;
+                    rbJugador.angularVelocity = 0f;
+                }
+
+                transformJugador.position = destino;
+                Physics2D.SyncTransforms();
+            }
+
+            RestaurarVisibilidadJugador(transformJugador, animJugador, animEstabaActivo);
+            AsegurarAnimatorsActivos(transformJugador);
+            RestaurarControlJugador(transformJugador, rbJugador);
+
+            ReproducirSonidoReaparicionSinCheckpoint();
+
+            OnPersonajeEliminadoEnZona?.Invoke(escenaActual);
+            DispararReinicioTemporizador(escenaActual);
+
+            rutinaRespawnSinCheckpoint = null;
+            procesandoRespawnSinCheckpoint = false;
         }
 
         private void ReproducirSonidoEliminacion()
         {
             if (sonidoEliminacion == null || audioSourceZona == null) return;
             audioSourceZona.PlayOneShot(sonidoEliminacion, Mathf.Clamp01(volumenEliminacion));
+        }
+
+        private void ReproducirSonidoReaparicionSinCheckpoint()
+        {
+            if (sonidoReaparicionSinCheckpoint == null) return;
+
+            float vol = Mathf.Clamp01(volumenReaparicionSinCheckpoint);
+
+            GameObject tempAudio = new GameObject("AudioRespawnSinCheckpoint_Nivel3");
+            AudioSource tempSource = tempAudio.AddComponent<AudioSource>();
+            tempSource.playOnAwake = false;
+            tempSource.loop = false;
+            tempSource.spatialBlend = 0f;
+            tempSource.panStereo = 0f;
+            tempSource.volume = vol;
+            tempSource.clip = sonidoReaparicionSinCheckpoint;
+            tempSource.Play();
+
+            Destroy(tempAudio, sonidoReaparicionSinCheckpoint.length + 0.25f);
         }
 
         private IEnumerator RutinaRespawnConDelay(
@@ -348,6 +478,7 @@ namespace Blocks.Extras
         private void OnDisable()
         {
             procesandoRespawnCheckpoint = false;
+            procesandoRespawnSinCheckpoint = false;
 
             if (rutinaReinicioTemporizador != null)
             {
@@ -360,12 +491,20 @@ namespace Blocks.Extras
                 StopCoroutine(rutinaRespawnCheckpoint);
                 rutinaRespawnCheckpoint = null;
             }
+
+            if (rutinaRespawnSinCheckpoint != null)
+            {
+                StopCoroutine(rutinaRespawnSinCheckpoint);
+                rutinaRespawnSinCheckpoint = null;
+            }
         }
 
         private void OnValidate()
         {
             volumenEliminacion = Mathf.Clamp01(volumenEliminacion);
             delayReinicioTemporizador = Mathf.Max(0f, delayReinicioTemporizador);
+            delayRespawnSinCheckpoint = Mathf.Max(0f, delayRespawnSinCheckpoint);
+            volumenReaparicionSinCheckpoint = Mathf.Clamp01(volumenReaparicionSinCheckpoint);
             delayRespawnCheckpoint = Mathf.Max(0f, delayRespawnCheckpoint);
 
             Collider2D triggerCollider = GetComponent<Collider2D>();

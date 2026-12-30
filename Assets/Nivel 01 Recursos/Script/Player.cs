@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class Player : MonoBehaviour
 {
@@ -36,6 +37,23 @@ public class Player : MonoBehaviour
     [Range(0f, 5f)]
     public float volumenClipBotonComenzar = 1f;
 
+    [Header("Audio de Victoria y Derrota")]
+    public AudioSource panelAudioSource; // Canal 2D opcional para paneles finales (si queda vacío se crea uno)
+    public AudioClip clipVictoria;
+    [Range(0f, 5f)]
+    public float volumenClipVictoria = 1f;
+    public AudioClip clipDerrota;
+    [Range(0f, 5f)]
+    public float volumenClipDerrota = 1f;
+
+    [Header("Bloqueo de Botones en WinPanel / RestartPanel")]
+    public Button btnPause;
+    public Button botonVozEnOff;
+    public Button btnMenu;
+    public Button btnReiniciar;
+    [Tooltip("Opcional: CanvasGroup SOLO del contenedor de botones HUD/Pausa (NO del Canvas que contiene WinPanel/RestartPanel)")]
+    public CanvasGroup canvasGroupBotonesBloqueables;
+
     public float floatAmplitude = 2f;
     public float floatFrequency = 3f;
 
@@ -53,7 +71,10 @@ public class Player : MonoBehaviour
     private bool estaMuerto = false;
     private bool partidaTerminada = false;
     private bool estaElectrocutado = false;
+    private bool botonesBloqueadosPorPanel = false;
+    private bool saliendoDeEscena = false;
     private Coroutine rutinaReanudarVuelo;
+    private Coroutine rutinaAnimacionMuerte;
     private AudioSource sfxElectrocutarSource;
 
     void Start()
@@ -72,8 +93,12 @@ public class Player : MonoBehaviour
             vueloAudioSource = audioSource;
         }
 
+        ResolverBotonesBloqueables();
+        ConfigurarPanelAudioSource();
+
         if (winPanel != null) winPanel.SetActive(false);
         if (restartPanel != null) restartPanel.SetActive(false);
+        EstablecerBloqueoBotonesFinales(false);
 
         if (instructionPanel != null)
         {
@@ -89,9 +114,108 @@ public class Player : MonoBehaviour
         }
     }
 
+    private static void PrepararFuenteClip(AudioSource fuente)
+    {
+        if (fuente == null) return;
+        fuente.resource = null;
+    }
+
+    private void ResolverBotonesBloqueables()
+    {
+        if (btnPause == null) btnPause = BuscarBotonPorNombre("BtnPause");
+        if (botonVozEnOff == null) botonVozEnOff = BuscarBotonPorNombre("BotonVozenOff");
+        if (btnMenu == null) btnMenu = BuscarBotonPorNombre("BtnMenu");
+        if (btnReiniciar == null) btnReiniciar = BuscarBotonPorNombre("BtnReiniciar");
+    }
+
+    private static Button BuscarBotonPorNombre(string nombreBoton)
+    {
+        Button[] botones = FindObjectsByType<Button>(FindObjectsInactive.Include);
+        for (int i = 0; i < botones.Length; i++)
+        {
+            if (botones[i] != null && botones[i].gameObject.name == nombreBoton)
+            {
+                return botones[i];
+            }
+        }
+        return null;
+    }
+
+    private bool CanvasGroupContienePanelFinal()
+    {
+        if (canvasGroupBotonesBloqueables == null) return false;
+
+        Transform root = canvasGroupBotonesBloqueables.transform;
+        bool enWin = winPanel != null && (winPanel.transform == root || winPanel.transform.IsChildOf(root));
+        bool enRestart = restartPanel != null && (restartPanel.transform == root || restartPanel.transform.IsChildOf(root));
+        return enWin || enRestart;
+    }
+
+    private void EstablecerBloqueoBotonesFinales(bool bloquear)
+    {
+        ResolverBotonesBloqueables();
+        botonesBloqueadosPorPanel = bloquear;
+
+        bool interactivos = !bloquear;
+        if (btnPause != null) btnPause.interactable = interactivos;
+        if (botonVozEnOff != null) botonVozEnOff.interactable = interactivos;
+        if (btnMenu != null) btnMenu.interactable = interactivos;
+        if (btnReiniciar != null) btnReiniciar.interactable = interactivos;
+
+        if (canvasGroupBotonesBloqueables != null && !CanvasGroupContienePanelFinal())
+        {
+            canvasGroupBotonesBloqueables.interactable = interactivos;
+            canvasGroupBotonesBloqueables.blocksRaycasts = interactivos;
+        }
+    }
+
+    private bool HayPanelFinalActivo()
+    {
+        bool winActivo = winPanel != null && winPanel.activeInHierarchy;
+        bool restartActivo = restartPanel != null && restartPanel.activeInHierarchy;
+        return winActivo || restartActivo;
+    }
+
+    private void ConfigurarPanelAudioSource()
+    {
+        if (saliendoDeEscena) return;
+
+        if (panelAudioSource == null)
+        {
+            GameObject canalPanel = new GameObject("CanalPanelesCuriquingue");
+            canalPanel.transform.SetParent(transform);
+            canalPanel.transform.localPosition = Vector3.zero;
+
+            panelAudioSource = canalPanel.AddComponent<AudioSource>();
+            panelAudioSource.playOnAwake = false;
+            panelAudioSource.loop = false;
+            panelAudioSource.spatialBlend = 0f;
+            panelAudioSource.panStereo = 0f;
+        }
+
+        PrepararFuenteClip(panelAudioSource);
+        panelAudioSource.ignoreListenerPause = true;
+    }
+
+    private void ReproducirSonidoPanel(AudioClip clip, float volumen)
+    {
+        if (clip == null || saliendoDeEscena) return;
+
+        ConfigurarPanelAudioSource();
+        if (panelAudioSource == null) return;
+
+        panelAudioSource.PlayOneShot(clip, Mathf.Max(0f, volumen));
+    }
+
     void Update()
     {
-        if (restartPanel != null && restartPanel.activeSelf)
+        bool panelFinalActivo = HayPanelFinalActivo();
+        if (panelFinalActivo != botonesBloqueadosPorPanel)
+        {
+            EstablecerBloqueoBotonesFinales(panelFinalActivo);
+        }
+
+        if (restartPanel != null && restartPanel.activeInHierarchy)
         {
             if (Input.GetKeyDown(KeyCode.Space))
             {
@@ -124,12 +248,12 @@ public class Player : MonoBehaviour
             targetVelocityY = Mathf.Sin(Time.time * floatFrequency) * floatAmplitude;
         }
 
-        rb.linearVelocity = new Vector2(playerDirection.x * playerSpeed, playerDirection.y * playerSpeed);
+        rb.linearVelocity = new Vector2(playerDirection.x * playerSpeed, targetVelocityY);
     }
 
     private void IniciarLoopVueloCuriquingue()
     {
-        if (partidaTerminada || estaMuerto || estaElectrocutado || clipVueloCuriquingue == null) return;
+        if (saliendoDeEscena || partidaTerminada || estaMuerto || estaElectrocutado || clipVueloCuriquingue == null) return;
 
         AudioSource fuenteVuelo = vueloAudioSource != null ? vueloAudioSource : audioSource;
         if (fuenteVuelo == null) return;
@@ -148,6 +272,7 @@ public class Player : MonoBehaviour
             fuenteVuelo = vueloAudioSource;
         }
 
+        PrepararFuenteClip(fuenteVuelo);
         fuenteVuelo.clip = clipVueloCuriquingue;
         fuenteVuelo.loop = true;
         fuenteVuelo.volume = Mathf.Clamp(volumenClipVueloCuriquingue, 0f, 5f);
@@ -182,7 +307,7 @@ public class Player : MonoBehaviour
         estaElectrocutado = false;
         rutinaReanudarVuelo = null;
 
-        if (!estaMuerto && !partidaTerminada && juegoIniciado)
+        if (!saliendoDeEscena && !estaMuerto && !partidaTerminada && juegoIniciado)
         {
             IniciarLoopVueloCuriquingue();
         }
@@ -201,13 +326,16 @@ public class Player : MonoBehaviour
         if (vueloAudioSource != null && vueloAudioSource != sfxElectrocutarSource)
         {
             vueloAudioSource.loop = false;
-            vueloAudioSource.Stop();
+            if (vueloAudioSource.isPlaying)
+            {
+                vueloAudioSource.Stop();
+            }
         }
     }
 
     private void ReproducirSonidoElectrocutar()
     {
-        if (clipElectrocutar == null) return;
+        if (clipElectrocutar == null || saliendoDeEscena) return;
 
         if (sfxElectrocutarSource == null)
         {
@@ -222,6 +350,7 @@ public class Player : MonoBehaviour
             sfxElectrocutarSource.panStereo = 0f;
         }
 
+        PrepararFuenteClip(sfxElectrocutarSource);
         sfxElectrocutarSource.PlayOneShot(clipElectrocutar, Mathf.Max(0f, volumenClipElectrocutar));
     }
 
@@ -234,6 +363,7 @@ public class Player : MonoBehaviour
 
         if (fuenteBotones != null && clipAUsar != null)
         {
+            PrepararFuenteClip(fuenteBotones);
             fuenteBotones.PlayOneShot(clipAUsar, volumenAUsar);
         }
     }
@@ -268,6 +398,7 @@ public class Player : MonoBehaviour
             puntosMensajes++;
             if (audioSource != null && clipMensaje != null)
             {
+                PrepararFuenteClip(audioSource);
                 audioSource.PlayOneShot(clipMensaje, Mathf.Max(0f, volumenClipMensaje));
             }
             Destroy(collision.gameObject); // Elimina el mensaje de la escena
@@ -306,9 +437,10 @@ public class Player : MonoBehaviour
             if (golpesNubes >= 5)
             {
                 estaMuerto = true;
-                rb.linearVelocity = Vector2.zero;
+                if (rb != null) rb.linearVelocity = Vector2.zero;
                 DetenerLoopVueloCuriquingue();
-                StartCoroutine(EsperarAnimacionMuerte());
+                if (rutinaAnimacionMuerte != null) StopCoroutine(rutinaAnimacionMuerte);
+                rutinaAnimacionMuerte = StartCoroutine(EsperarAnimacionMuerte());
             }
             else
             {
@@ -321,27 +453,40 @@ public class Player : MonoBehaviour
     IEnumerator EsperarAnimacionMuerte()
     {
         yield return new WaitForSeconds(1f);
+        rutinaAnimacionMuerte = null;
         PerderJuego();
     }
 
     void GanarJuego()
     {
+        if (partidaTerminada) return;
         partidaTerminada = true;
         DetenerLoopVueloCuriquingue();
         if (winPanel != null) winPanel.SetActive(true);
+        EstablecerBloqueoBotonesFinales(true);
+        ReproducirSonidoPanel(clipVictoria, volumenClipVictoria);
         Time.timeScale = 0f; // Pausa el juego
     }
 
     void PerderJuego()
     {
+        if (partidaTerminada) return;
         partidaTerminada = true;
         DetenerLoopVueloCuriquingue();
         if (restartPanel != null) restartPanel.SetActive(true);
+        EstablecerBloqueoBotonesFinales(true);
+        ReproducirSonidoPanel(clipDerrota, volumenClipDerrota);
         Time.timeScale = 0f; // Pausa el juego
     }
 
     public void ReiniciarNivel()
     {
+        saliendoDeEscena = true;
+        if (rutinaAnimacionMuerte != null)
+        {
+            StopCoroutine(rutinaAnimacionMuerte);
+            rutinaAnimacionMuerte = null;
+        }
         DetenerLoopVueloCuriquingue();
         ReproducirSonidoBoton();
         StartCoroutine(EsperarYReiniciar());
@@ -356,6 +501,12 @@ public class Player : MonoBehaviour
 
     public void IrMenuPrincipal()
     {
+        saliendoDeEscena = true;
+        if (rutinaAnimacionMuerte != null)
+        {
+            StopCoroutine(rutinaAnimacionMuerte);
+            rutinaAnimacionMuerte = null;
+        }
         DetenerLoopVueloCuriquingue();
         ReproducirSonidoBoton();
         StartCoroutine(EsperarYCambiarMenu());
@@ -374,12 +525,14 @@ public class Player : MonoBehaviour
 
         if (fuenteBotones != null && clipBoton != null)
         {
+            PrepararFuenteClip(fuenteBotones);
             fuenteBotones.PlayOneShot(clipBoton, Mathf.Max(0f, volumenClipBoton));
         }
     }
 
     public void SiguienteNivel()
     {
+        saliendoDeEscena = true;
         DetenerLoopVueloCuriquingue();
         ReproducirSonidoBoton();
         StartCoroutine(EsperarYCambiarACuestionario3());
@@ -395,10 +548,16 @@ public class Player : MonoBehaviour
     private void OnDisable()
     {
         DetenerLoopVueloCuriquingue();
+        if (rutinaAnimacionMuerte != null)
+        {
+            StopCoroutine(rutinaAnimacionMuerte);
+            rutinaAnimacionMuerte = null;
+        }
     }
 
     private void OnDestroy()
     {
+        saliendoDeEscena = true;
         DetenerLoopVueloCuriquingue();
     }
 }
